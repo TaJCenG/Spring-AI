@@ -2,16 +2,13 @@ spring:
   application:
     name: llm-fundamentals
 
+  ai:
+    openai:
+      base-url: https://integrate.api.nvidia.com/v1
+      api-key: ${NVIDIA_API_KEY}
+      chat:
+        model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+        temperature: 0.6
+
 server:
   port: 8080
-
-ai:
-  openai:
-    api-key: ${NVIDIA_API_KEY}
-    chat:
-      model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
-
-logging:
-  level:
-    root: INFO
-    com.springai.llm_fundamentals: DEBUG

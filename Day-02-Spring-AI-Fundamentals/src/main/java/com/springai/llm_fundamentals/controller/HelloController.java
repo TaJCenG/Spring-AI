@@ -1,5 +1,6 @@
 package com.springai.llm_fundamentals.controller;
 
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,15 +39,17 @@ public class HelloController {
 	private ChatService chatService;
 	
 	@GetMapping
-	public String chat(@RequestParam(name="query") String query) {
+	public ChatResponse chat(@RequestParam(name="query") String query) {
 		return chatService.chat(query);
 	}
 	
-	@PostMapping
-	public String chat(@RequestBody Map<String, String> request) {
-
-	    String query = request.get("query");
-
-	    return chatService.chat(query);
+	@GetMapping("/kimi")
+	public String chatWithKimi(@RequestParam String query) {
+	    return chatService.chatWithKimi(query);
 	}
+	
+	/*
+	 * @GetMapping public ChatResponse chat(@RequestParam(name="query") String
+	 * query) { return chatService.chat(query); }
+	 */
 }

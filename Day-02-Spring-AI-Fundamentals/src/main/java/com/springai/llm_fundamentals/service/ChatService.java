@@ -1,59 +1,67 @@
 
 package com.springai.llm_fundamentals.service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import org.jspecify.annotations.Nullable;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClient;
 
 @Service
 public class ChatService {
 
-    private final RestClient restClient;
+	private final ChatClient aiChatClient;
+	 private final ChatClient kimiChatClient;
 
-    @Value("${ai.openai.api-key}")
-    private String apiKey;
+	@Value("classpath:/prompts/system-prompt.st")
+	private Resource resource;
 
-    @Value("${ai.openai.chat.model}")
-    private String model;
+	   public ChatService(
+	            @Qualifier("openAiChatModel") ChatModel openAiChatModel,
+	            @Qualifier("kimiChatClient") ChatClient kimiChatClient) {
 
-    public ChatService(RestClient restClient) {
-        this.restClient = restClient;
+	        this.aiChatClient = ChatClient.builder(openAiChatModel).build();
+	        this.kimiChatClient = kimiChatClient;
+	    }
+	   
+	   public String chatWithKimi(String query) {
+
+	        return kimiChatClient
+	                .prompt()
+	                .user(query)
+	                .call()
+	                .content();
+	    }
+
+	public ChatResponse chat(String query) {
+
+		try {
+            return aiChatClient
+                    .prompt()
+                    .user(query)
+                    .call()
+                    .chatResponse();
+        } catch (Exception e) {
+            throw e;
+        }
     }
+	
+	
+	// Prompt systemPrompt = new Prompt(new SystemMessage(resource));
+//    SystemPromptTemplate systemPromptTemplate = SystemPromptTemplate.builder()
+//            .resource(resource).build();
+//Prompt systemPrompt = systemPromptTemplate.create(Map.of("user", "Taj"));
 
-    public String chat(String query) {
-
-        HashMap<String, Object> request = new HashMap<>();
-
-        request.put("model", model);
-
-        request.put("messages", List.of(
-                Map.of(
-                    "role", "user",
-                    "content", query
-                )
-        ));
-
-        request.put("max_tokens", 65536);
-        request.put("temperature", 0.6);
-        request.put("top_p", 0.95);
-        request.put("stream", false);
-
-        return restClient.post()
-                .uri("/v1/chat/completions")
-                .header(
-                    HttpHeaders.AUTHORIZATION,
-                    "Bearer " + apiKey
-                )
-                .contentType(MediaType.APPLICATION_JSON)
-                .accept(MediaType.APPLICATION_JSON)
-                .body(request)
-                .retrieve()
-                .body(String.class);
-    }
+	/*
+	 * public ChatResponse chat(String query) {
+	 * 
+	 * UserMessage userMessage = new UserMessage(query); SystemMessage systemMessage
+	 * = new SystemMessage("You are a senior java developer");
+	 * 
+	 * return aiChatClient .prompt() .system(systemMessage.getText())
+	 * .user(userMessage.getText()) .call() .chatResponse(); }
+	 */
 }
