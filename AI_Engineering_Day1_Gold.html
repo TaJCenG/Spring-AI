@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tajuddin Syed">
+<meta name="description" content="AI Engineering: A 112-Day Programme. Educational Reference Edition, Version 1.0. Chapter. Author: Tajuddin Syed. Published 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — What Is AI? | AI Engineering · 112-Day Programme</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Georgia,serif;font-size:11pt;color:#1a1a1a;background:#f5f5f0;line-height:1.75}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0B1F4B;color:#fff;display:flex;align-items:center;height:52px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav-title{padding:0 24px;font-size:11pt;font-weight:700;color:#fff;border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;min-width:220px}
+.topnav-title span{color:#F59E0B}
+.topnav-links{display:flex;overflow-x:auto}
+.topnav-links a{padding:0 16px;height:52px;display:flex;align-items:center;color:rgba(255,255,255,.7);text-decoration:none;font-size:9pt;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.topnav-links a:hover,.topnav-links a.active{color:#fff;border-bottom-color:#F59E0B}
+.wrapper{max-width:900px;margin:0 auto;padding:80px 32px 80px}
+.cover{background:linear-gradient(135deg,#0B1F4B 0%,#1a3a7a 60%,#0B1F4B 100%);color:#fff;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 40px;margin:-80px -32px 48px}
+.cover-badge{background:#F59E0B;color:#0B1F4B;font-size:8.5pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:3px;margin-bottom:20px}
+.cover-day{font-size:13pt;font-weight:800;color:#F59E0B;letter-spacing:1px;margin-bottom:6px}
+.cover-title{font-size:26pt;font-weight:800;line-height:1.2;color:#fff;margin-bottom:8px}
+.cover-title span{color:#F59E0B}
+.cover-subtitle{font-size:11pt;color:rgba(255,255,255,.7);font-style:italic}
+.chapter{background:#fff;border-radius:10px;padding:48px 52px;margin-bottom:48px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.ch-eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:8px}
+.ch-number{font-size:48pt;font-weight:900;line-height:1;color:#F0F4FF;margin-bottom:-10px;font-family:'Segoe UI',Arial,sans-serif}
+.ch-title{font-size:20pt;font-weight:800;line-height:1.25;color:#0B1F4B;margin-bottom:10px;border-bottom:3px solid #F59E0B;padding-bottom:14px}
+.ch-meta{font-size:9pt;color:#888;margin-bottom:32px;display:flex;gap:20px;flex-wrap:wrap}
+.ch-meta span{display:flex;align-items:center;gap:6px}
+.ch-meta .dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;flex-shrink:0}
+.objectives{background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid #2563EB;border-radius:6px;padding:18px 22px;margin-bottom:32px}
+.objectives-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#1D4ED8;margin-bottom:12px}
+.objectives ul{padding-left:18px}
+.objectives li{font-size:10pt;color:#1E3A5F;margin-bottom:5px;line-height:1.5}
+.prereq-box{background:#F0FDF4;border:1px solid #86EFAC;border-left:4px solid #22C55E;border-radius:6px;padding:14px 18px;margin-bottom:28px}
+.prereq-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#15803D;margin-bottom:8px}
+.prereq-box p{font-size:10pt;color:#166534;margin-bottom:0;line-height:1.5}
+.story{background:#FFFBF0;border-left:4px solid #F59E0B;border-radius:0 6px 6px 0;padding:20px 26px;margin:28px 0;font-style:italic;font-size:10.5pt;color:#3D2B00;line-height:1.8}
+.story p{margin-bottom:10px}
+.story p:last-child{margin-bottom:0}
+.story-label{font-size:8pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#B45309;margin-bottom:10px;font-style:normal;display:flex;align-items:center;gap:6px}
+.story-label::before{content:'◆'}
+h2{font-size:15pt;font-weight:800;color:#0B1F4B;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid #E5E7EB;display:flex;align-items:center;gap:10px}
+h2 .h2-num{background:#0B1F4B;color:#F59E0B;font-size:9pt;font-weight:800;padding:3px 10px;border-radius:4px;flex-shrink:0}
+h3{font-size:12.5pt;font-weight:700;color:#1E3A5F;margin:24px 0 10px}
+h4{font-size:11pt;font-weight:700;color:#374151;margin:18px 0 8px}
+p{margin-bottom:14px;line-height:1.8}
+pre{background:#1E1E2E;color:#CDD6F4;font-family:'Consolas','Courier New',monospace;font-size:9.5pt;line-height:1.6;padding:20px 24px;border-radius:8px;overflow-x:auto;margin:18px 0;white-space:pre}
+.code-title{background:#313244;color:#89DCEB;font-family:'Consolas','Courier New',monospace;font-size:8.5pt;font-weight:700;padding:7px 18px;border-radius:8px 8px 0 0;margin-bottom:-10px;margin-top:18px}
+.code-title + pre{border-radius:0 0 8px 8px;margin-top:0}
+.kw{color:#CBA6F7}.str{color:#A6E3A1}.cmt{color:#6C7086;font-style:italic}.ann{color:#FAB387}.typ{color:#89DCEB}.num{color:#FAB387}.fn{color:#89B4FA}
+.callout{border-radius:8px;padding:18px 22px;margin:24px 0}
+.callout-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.callout-insight{background:#F0FDF4;border:1px solid #86EFAC;border-left:4px solid #22C55E}
+.callout-insight .callout-title{color:#15803D}
+.callout-warning{background:#FFF7ED;border:1px solid #FDBA74;border-left:4px solid #F97316}
+.callout-warning .callout-title{color:#C2410C}
+.callout-prod{background:#EFF6FF;border:1px solid #93C5FD;border-left:4px solid #3B82F6}
+.callout-prod .callout-title{color:#1D4ED8}
+.callout-def{background:#FAF5FF;border:1px solid #D8B4FE;border-left:4px solid #9333EA}
+.callout-def .callout-title{color:#7E22CE}
+.callout-security{background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626}
+.callout-security .callout-title{color:#991B1B}
+.callout p,.callout li{font-size:10pt;line-height:1.65;margin-bottom:6px}
+.callout ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:10pt}
+th{background:#0B1F4B;color:#F59E0B;text-align:left;padding:10px 14px;font-weight:700;font-size:9pt}
+td{padding:9px 14px;border-bottom:1px solid #E5E7EB}
+tr:nth-child(even){background:#F9FAFB}
+tr:hover{background:#EFF6FF}
+.qa-section{margin-top:40px}
+.qa-heading{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#0B1F4B;margin-bottom:16px;padding:10px 16px;background:#F0F4FF;border-radius:6px;display:flex;align-items:center;gap:8px}
+details{border:1px solid #E5E7EB;border-radius:8px;margin-bottom:10px;overflow:hidden}
+details[open]{border-color:#2563EB}
+summary{padding:14px 18px;cursor:pointer;font-weight:600;font-size:10.5pt;color:#0B1F4B;background:#F9FAFB;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▶';font-size:8pt;color:#F59E0B;transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{background:#EFF6FF;color:#1D4ED8}
+.qa-body{padding:16px 20px;font-size:10.5pt;line-height:1.75;color:#374151;background:#fff}
+.qa-body p{margin-bottom:10px}
+.qa-body p:last-child{margin-bottom:0}
+.qa-body code{background:#F3F4F6;padding:2px 6px;border-radius:3px;font-family:'Consolas',monospace;font-size:9.5pt;color:#374151}
+.qa-body ul,.qa-body ol{padding-left:20px;margin-bottom:10px}
+.qa-body li{margin-bottom:5px}
+.exercises{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:22px 26px;margin-top:32px}
+.exercises-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#374151;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ch-summary{background:linear-gradient(135deg,#0B1F4B,#1a3a7a);color:#fff;border-radius:8px;padding:22px 26px;margin-top:36px}
+.ch-summary-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#F59E0B;margin-bottom:12px}
+.ch-summary ul{padding-left:18px}
+.ch-summary li{font-size:10.5pt;color:rgba(255,255,255,.85);margin-bottom:6px;line-height:1.6}
+.checklist{background:#FAFAF5;border:2px solid #F59E0B;border-radius:8px;padding:22px 26px;margin-top:32px}
+.checklist-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#92400E;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.checklist ol{padding-left:0;list-style:none}
+.checklist li{font-size:10.5pt;color:#374151;margin-bottom:10px;line-height:1.65;display:flex;align-items:flex-start;gap:10px}
+.checklist li::before{content:'☐';color:#F59E0B;font-size:14pt;flex-shrink:0;line-height:1.3}
+.references{background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:22px 26px;margin-top:32px}
+.references-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#374151;margin-bottom:14px}
+.references ol{padding-left:20px}
+.references li{font-size:10pt;color:#374151;margin-bottom:8px;line-height:1.65}
+.references cite{font-style:italic;color:#555}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.project-card{background:#F0F4FF;border:1px solid #BFDBFE;border-radius:8px;padding:14px 16px}
+.project-card-num{font-size:8.5pt;font-weight:800;color:#F59E0B;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.project-card-title{font-size:9.5pt;font-weight:700;color:#0B1F4B;margin-bottom:4px;line-height:1.3}
+.project-card-day{font-size:8.5pt;color:#888}
+.day-nav{display:flex;justify-content:flex-end;margin-top:40px;padding-top:24px;border-top:1px solid #E5E7EB}
+.day-nav a{text-decoration:none;background:#0B1F4B;color:#fff;font-size:10pt;font-weight:700;padding:10px 20px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.day-nav a:hover{background:#1a3a7a}
+ul.body-list{padding-left:20px;margin-bottom:16px}
+ul.body-list li{margin-bottom:8px;line-height:1.75}
+
+/* ── SVG diagram container ───────────────────────────────── */
+.svg-diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0}
+.svg-diagram-wrap svg{display:block;min-width:420px;width:100%}
+.diagram-caption{font-size:9pt;color:#666;text-align:center;margin-top:6px;margin-bottom:20px;font-style:italic;line-height:1.5}
+
+/* ── Mobile fallback for SVG (screens < 420px) ──────────── */
+.ai-mobile-diagram{display:none;margin:20px 0}
+@media(max-width:419px){
+  .svg-diagram-wrap{display:none}
+  .ai-mobile-diagram{display:block}
+}
+.ai-mb-ring{padding:12px 14px;border-radius:8px;margin-bottom:6px;border-left:4px solid}
+.ai-mb-ring-ai{background:#EFF6FF;border-color:#2563EB}
+.ai-mb-ring-ml{background:#F0FDF4;border-color:#16A34A;margin-left:14px}
+.ai-mb-ring-dl{background:#FEFCE8;border-color:#D97706;margin-left:28px}
+.ai-mb-ring-gen{background:#FFF1F2;border-color:#E11D48;margin-left:42px}
+.ai-mb-title{font-size:10pt;font-weight:700;margin-bottom:3px}
+.ai-mb-sub{font-size:8.5pt;color:#555;line-height:1.5}
+
+/* ── Paradigm comparison (Figure 1.2) ───────────────────── */
+.paradigm-compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:24px 0;border-radius:10px;overflow:hidden;border:1px solid #E5E7EB;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pc-panel{padding:22px 24px}
+.pc-trad{background:#FFF7ED;border-right:1px solid #E5E7EB}
+.pc-ml{background:#F0FDF4}
+.pc-panel-heading{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid currentColor}
+.pc-trad .pc-panel-heading{color:#C2410C}
+.pc-ml .pc-panel-heading{color:#15803D}
+.pc-flow-box{background:rgba(255,255,255,.65);border-radius:6px;padding:12px 14px;margin-bottom:12px;font-size:9pt;font-family:'Consolas','Courier New',monospace;line-height:1.65;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.pc-verdict{font-size:9pt;line-height:1.6;padding:10px 13px;border-radius:6px;margin-top:10px}
+.pc-verdict-bad{background:#FEE2E2;color:#991B1B}
+.pc-verdict-good{background:#DCFCE7;color:#15803D}
+@media(max-width:620px){.paradigm-compare{grid-template-columns:1fr}.pc-trad{border-right:none;border-bottom:1px solid #E5E7EB}}
+
+/* ── API flow diagram (Figure 1.3) ──────────────────────── */
+.api-flow-diagram{background:#0B1F4B;border-radius:10px;overflow:hidden;margin:20px 0}
+.api-flow-steps{display:grid;grid-template-columns:repeat(3,1fr)}
+.api-step{padding:18px 20px;border-right:1px solid rgba(255,255,255,.1)}
+.api-step:last-child{border-right:none}
+.api-step-num{width:26px;height:26px;border-radius:50%;background:#F59E0B;color:#0B1F4B;font-size:9pt;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:9px;flex-shrink:0}
+.api-step-title{font-size:9pt;font-weight:700;color:#F59E0B;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.api-step-desc{font-size:8.5pt;color:rgba(255,255,255,.75);line-height:1.55}
+.api-code-area{padding:0 24px 24px;border-top:1px solid rgba(255,255,255,.1)}
+.api-code-label{font-size:8pt;font-weight:700;color:#89DCEB;text-transform:uppercase;letter-spacing:1px;padding:14px 0 8px}
+.api-flow-diagram pre{margin:0;padding:16px 20px;background:rgba(0,0,0,.35);border-radius:6px;font-size:9pt;white-space:pre-wrap;word-break:break-all}
+.api-spring-row{padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,.1);font-size:9pt;color:rgba(255,255,255,.85)}
+.api-spring-label{color:#89B4FA;font-weight:700;margin-bottom:6px}
+.api-spring-row code{background:rgba(255,255,255,.12);padding:3px 8px;border-radius:4px;font-family:'Consolas',monospace;color:#A6E3A1;font-size:9pt}
+@media(max-width:620px){.api-flow-steps{grid-template-columns:1fr}.api-step{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* -- Author attribution -- */
+.cover-author{font-size:9.5pt;color:rgba(255,255,255,.65);font-weight:500;margin-top:10px;letter-spacing:.3px}
+.site-footer{background:#0B1F4B;color:rgba(255,255,255,.45);text-align:center;padding:14px 24px;font-size:9pt}
+.site-footer p{margin:0;line-height:1.5}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Day 1 — What Is AI?</h1>
+
+
+<nav class="topnav">
+  <div class="topnav-title">AI <span>Engineering</span> · Day 1</div>
+  <div class="topnav-links">
+    <a href="#overview">Overview</a>
+    <a href="#s1-1">1.1 AI Landscape</a>
+    <a href="#s1-2">1.2 Why Now?</a>
+    <a href="#s1-3">1.3 Programming vs ML</a>
+    <a href="#s1-4">1.4 Where LLMs Fit</a>
+    <a href="#s1-5">1.5 LLM API</a>
+    <a href="#s1-6">1.6 Your Journey</a>
+    <a href="#qa">Interview Q&amp;A</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#references">References</a>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<div class="cover">
+  <div class="cover-badge">AI Engineering · 112-Day Programme</div>
+  <div class="cover-day">Day 1 of 112 &nbsp;·&nbsp; Part I &nbsp;·&nbsp; Phase 1: AI Foundations</div>
+  <div class="cover-title">What Is <span>AI</span>?</div>
+  <div class="cover-subtitle">The Landscape of Machine Intelligence</div>
+  <div class="cover-author">By Tajuddin Syed</div>
+</div>
+
+<!-- ═══════════════════════ CHAPTER HEADER ═══════════════════════ -->
+<div class="chapter" id="overview">
+  <div class="ch-eyebrow">Part I · AI Fundamentals · Chapter 1</div>
+  <div class="ch-number">01</div>
+  <div class="ch-title">What Is AI? The Landscape of Machine Intelligence</div>
+  <div class="ch-meta">
+    <span><span class="dot"></span>Day 1 of 112</span>
+    <span><span class="dot"></span>~45 min reading · ~90 min with exercises</span>
+    <span><span class="dot"></span>Difficulty: Beginner</span>
+    <span><span class="dot"></span>Phase 1 · Week 1 · Day 1 of 112</span>
+  </div>
+
+  <div class="prereq-box">
+    <div class="prereq-title">Prerequisites</div>
+    <p>None. This is Day 1. All you need is a curiosity about how AI works and a background as a software developer (any language). No mathematics, no prior AI experience required.</p>
+  </div>
+
+  <div class="objectives">
+    <div class="objectives-title">Learning Objectives — By the end of Day 1 you will be able to</div>
+    <ul>
+      <li>Define Artificial Intelligence and distinguish it from Machine Learning, Deep Learning, and Generative AI</li>
+      <li>Explain why the LLM revolution happened around 2017–2022 and not earlier</li>
+      <li>Articulate the fundamental difference between traditional programming (rules) and machine learning (examples)</li>
+      <li>Place LLMs within the broader AI landscape with confidence and explain their emergent capabilities</li>
+      <li>Describe what an LLM API call looks like at the HTTP level</li>
+      <li>Identify at least two professional responsibilities that come with building AI for a healthcare application</li>
+      <li>Name the six practical projects you will build during this programme</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       STORY OPENING
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="story">
+    <div class="story-label">MedAssist HQ, Day 1 — 9:03 AM</div>
+    <p>Aryan Sharma had been a Java developer for six years. He had built REST APIs, wrestled with microservices, and once debugged a production issue at 2 AM that turned out to be a missing semicolon. He was good at his job.</p>
+    <p>Then came the Monday morning Slack message from Priya Nair, the CTO: <em>"Aryan — Meena's team is drowning in support tickets. 800 per day, 60% of them repeat questions. I want you to build something with AI. Meet me in the war room at 10."</em></p>
+    <p>Aryan stared at his screen. He had used ChatGPT to summarise a few documents. He had seen the word "LLM" in every tech newsletter for the past year. But build something with AI? For production? For healthcare? He typed back: <em>"Sure, I'll be there."</em> Then he immediately Googled: "What even is AI?"</p>
+    <p>At 10 AM, Priya's whiteboard had four circles drawn in a nesting pattern — each one inside the next. "Before we build anything," she said, "you need to understand this map. Everything in AI has a place on it. Once you see it, you'll never be confused again."</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.1
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-1"><span class="h2-num">1.1</span> The Four Nested Circles of AI</h2>
+
+  <p>Priya's diagram captured the most important conceptual map in the entire field. When people say "AI" they almost always mean something much more specific — but they use the umbrella term. Understanding the nesting is the first step to speaking clearly about this technology.</p>
+
+  <!-- FIGURE 1.1 — SVG Nested Diagram (replaces ASCII art) -->
+  <div class="svg-diagram-wrap" role="img" aria-label="Four nested domains: Artificial Intelligence contains Machine Learning, which contains Deep Learning, which contains modern Generative AI">
+  <svg viewBox="0 0 760 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <title>AI Landscape — Four Nested Domains</title>
+    <defs>
+      <style>
+        .d-title{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;font-weight:700;text-anchor:middle}
+        .d-sub{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;text-anchor:middle}
+        .d-ex{font-family:'Segoe UI',Arial,sans-serif;font-size:9px;font-style:italic;text-anchor:middle;fill:#6B7280}
+        .d-ex2{font-family:'Segoe UI',Arial,sans-serif;font-size:9px;text-anchor:middle;fill:#374151}
+        .d-note{font-family:'Segoe UI',Arial,sans-serif;font-size:8.5px;font-style:italic;text-anchor:middle}
+      </style>
+    </defs>
+
+    <!-- AI — outermost, blue -->
+    <rect x="0" y="0" width="760" height="580" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+    <text class="d-title" x="380" y="30" fill="#1D4ED8">ARTIFICIAL INTELLIGENCE</text>
+    <text class="d-sub" x="380" y="50" fill="#1E3A8A">Any technique enabling machines to simulate aspects of human intelligence</text>
+    <text class="d-ex" x="380" y="68">Also includes (non-ML): chess engines · expert systems · planning algorithms · rule-based systems · constraint solvers</text>
+
+    <!-- ML — green -->
+    <rect x="16" y="80" width="728" height="484" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text class="d-title" x="380" y="109" fill="#15803D">MACHINE LEARNING</text>
+    <text class="d-sub" x="380" y="128" fill="#166534">Learns patterns from data — no hand-coded rules required</text>
+    <text class="d-ex" x="380" y="146">Also includes (non-DL): linear regression · random forests · gradient boosting · SVMs · k-means clustering</text>
+
+    <!-- Deep Learning — amber -->
+    <rect x="32" y="160" width="696" height="384" rx="10" fill="#FEFCE8" stroke="#D97706" stroke-width="2"/>
+    <text class="d-title" x="380" y="189" fill="#92400E">DEEP LEARNING</text>
+    <text class="d-sub" x="380" y="208" fill="#78350F">Multi-layer neural networks (10 to 1,000+ layers) learning hierarchical representations</text>
+    <text class="d-ex" x="380" y="226">Also includes (non-GenAI): image classifiers · speech recognition · machine translation · object detection</text>
+
+    <!-- Generative AI — rose -->
+    <rect x="50" y="240" width="660" height="276" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+    <text class="d-title" x="380" y="272" fill="#9F1239">GENERATIVE AI</text>
+    <text class="d-sub" x="380" y="291" fill="#881337">Generates new content — text, images, code, audio, video</text>
+    <line x1="80" y1="304" x2="680" y2="304" stroke="#FECDD3" stroke-width="1"/>
+
+    <!-- GenAI examples -->
+    <text class="d-ex2" x="380" y="323">Commercial examples: GPT-4o · Claude · Gemini · Llama 3 · Mistral · Stable Diffusion · DALL-E · GitHub Copilot</text>
+    <text class="d-ex2" x="380" y="343">Architecture: Transformer (text LLMs) · Latent Diffusion (image models) · Mixture-of-Experts (MoE)</text>
+    <line x1="80" y1="358" x2="680" y2="358" stroke="#FECDD3" stroke-width="0.5"/>
+    <text class="d-note" x="380" y="376" fill="#BE123C">† GenAI is task-defined: its goal is content creation, not a specific technique.</text>
+    <text class="d-note" x="380" y="394" fill="#BE123C">Modern commercial GenAI uses Deep Learning; some pre-DL generative approaches (Markov chains, grammar-based generators) also exist.</text>
+    <text class="d-note" x="380" y="412" fill="#6B7280">Every LLM you will build with in this programme lives firmly within the Deep Learning circle.</text>
+  </svg>
+  </div>
+  <p class="diagram-caption">Figure 1.1 — The AI landscape as nested domains. Each inner domain is a specialisation of the one containing it. Generative AI is shown within Deep Learning because all commercially significant GenAI systems today (GPT-4o, Claude, Stable Diffusion) run on Deep Learning architectures — but the term GenAI is defined by its goal (content creation), not its technique.</p>
+
+  <!-- Mobile fallback for Figure 1.1 (shown only on screens < 420px) -->
+  <div class="ai-mobile-diagram" aria-label="AI landscape — mobile view">
+    <div class="ai-mb-ring ai-mb-ring-ai">
+      <div class="ai-mb-title" style="color:#1D4ED8">ARTIFICIAL INTELLIGENCE</div>
+      <div class="ai-mb-sub">Any technique enabling machines to simulate human intelligence. Includes: chess engines, expert systems, search algorithms, plus all ML.</div>
+    </div>
+    <div class="ai-mb-ring ai-mb-ring-ml">
+      <div class="ai-mb-title" style="color:#15803D">↳ MACHINE LEARNING</div>
+      <div class="ai-mb-sub">Learns patterns from data. Includes: random forests, SVMs, k-means, plus Deep Learning.</div>
+    </div>
+    <div class="ai-mb-ring ai-mb-ring-dl">
+      <div class="ai-mb-title" style="color:#92400E">↳ DEEP LEARNING</div>
+      <div class="ai-mb-sub">Multi-layer neural networks. Includes: image classifiers, speech recognition, translation, plus modern GenAI.</div>
+    </div>
+    <div class="ai-mb-ring ai-mb-ring-gen">
+      <div class="ai-mb-title" style="color:#9F1239">↳ GENERATIVE AI †</div>
+      <div class="ai-mb-sub">Goal: generate new content (text, images, code, audio). Commercial: GPT-4o · Claude · Gemini · Stable Diffusion.<br><em>† Task-defined: GenAI is defined by its goal, not its technique.</em></div>
+    </div>
+  </div>
+
+  <p>Let's define each ring precisely, because loose vocabulary is the enemy of good engineering:</p>
+
+  <h3>Artificial Intelligence (AI)</h3>
+  <p>The broadest ring. AI refers to any technique that enables a machine to simulate aspects of human intelligence — reasoning, problem solving, pattern recognition, language understanding. This includes expert systems (rules written by humans), search algorithms, and machine learning. When someone says "we're using AI to approve loans," it usually means ML. When a 1990s chess program beat grandmasters, that was also AI — but no learning was involved. The circle is wider than most people imagine.</p>
+
+  <h3>Machine Learning (ML)</h3>
+  <p>ML is the sub-discipline where algorithms learn patterns from data rather than following hand-written rules. Instead of a programmer writing <code>"if blood pressure &gt; 140, flag as hypertension,"</code> you feed thousands of patient records to an algorithm and it learns the pattern itself. The defining characteristic: the system finds structure in data without being explicitly reprogrammed for each new case. Classic ML algorithms include linear regression, random forests, support vector machines, and k-means clustering — none of which require deep neural networks.</p>
+
+  <h3>Deep Learning (DL)</h3>
+  <p>Deep Learning is ML using artificial neural networks with many layers — typically 10 to 1,000+ layers. The word "deep" refers to depth of layers, not profundity of thought. The key insight that made DL transformational: these stacked layers learn increasingly abstract representations. Early layers detect simple features (edges in an image, common word patterns in text). Later layers detect complex abstractions (a face, the concept of "urgency" in a support ticket). DL is what powers speech recognition in your phone, the image classifier in Instagram, and every LLM you have ever used.</p>
+
+  <h3>Generative AI (Gen AI)</h3>
+  <p>Generative AI is defined by its <em>goal</em> — creating new content — rather than by its technique. A traditional classifier labels a support ticket as "billing" or "technical." A generative AI system writes the reply to that ticket. This distinction in purpose is what makes GenAI its own category.</p>
+  <p>An important clarification: Generative AI is task-defined, not technique-defined. The term describes <em>what</em> a system does, not <em>how</em> it does it. All commercially significant Generative AI systems today — GPT-4o, Claude, Gemini, Stable Diffusion, DALL-E — are built on Deep Learning, specifically Transformer architectures (for text) and latent diffusion networks (for images). This is why Figure 1.1 shows GenAI inside the Deep Learning circle. However, historically, generative systems predate neural networks: Markov chain text generators and grammar-based language systems from the 1980s and 90s were generative AI but not deep learning. For this programme, every system Aryan builds at MedAssist lives firmly within the Deep Learning circle.</p>
+
+  <div class="callout callout-insight">
+    <div class="callout-title">Key Insight</div>
+    <p>When a journalist writes "AI is changing everything," they almost always mean LLMs specifically. When an engineer says "we're using AI," they usually mean ML. When a researcher says "AI," they might mean any of the four rings. Always clarify the ring before you have a technical conversation — it prevents hours of confusion.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.2
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-2"><span class="h2-num">1.2</span> Why AI Is Exploding Right Now</h2>
+
+  <p>Neural networks have existed since the 1950s. Backpropagation (the training algorithm) was described mathematically in 1986. So why did the AI revolution not happen in 1990? Why now?</p>
+
+  <p>The answer is three ingredients that reached critical mass simultaneously around 2017–2022:</p>
+
+  <div class="table-wrap"><table>
+    <tr><th>Ingredient</th><th>What Changed</th><th>Concrete Example</th></tr>
+    <tr><td><strong>Data</strong></td><td>The internet created a trillion-word training corpus — the entire written record of human knowledge, freely available as text. Common Crawl alone contains over 100 trillion tokens.</td><td>GPT-3 trained on 570 GB of text — the equivalent of 300,000 books. No single organisation could have assembled this corpus deliberately.</td></tr>
+    <tr><td><strong>Compute</strong></td><td>GPUs (originally for gaming graphics) turned out to be perfect for the matrix multiplications that neural networks require. Cloud computing made them rentable by the hour — no capital expenditure required.</td><td>Training large frontier models uses thousands of A100/H100 GPUs for months. Renting the same compute from AWS or Azure is expensive but accessible to any funded team.</td></tr>
+    <tr><td><strong>Algorithms</strong></td><td>The Transformer architecture (2017, Google Brain) solved the fundamental bottleneck in processing sequential data like text. It enables parallel processing and captures long-range dependencies that previous recurrent models could not.</td><td>Every LLM in production today — GPT-4o, Claude, Gemini, Llama — is a Transformer. The 2017 paper "Attention Is All You Need" is the founding document of the LLM era.</td></tr>
+  </table></div>
+
+  <p>Remove any one of these three and the revolution stalls. Without the internet's data, models have nothing to learn from. Without GPU clusters, training would take centuries. Without Transformers, models would forget context after a few hundred words. The collision of all three in the late 2010s is why the LLM wave happened exactly when it did — not earlier, not later.</p>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.3
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-3"><span class="h2-num">1.3</span> Traditional Programming vs AI-Powered Programming</h2>
+
+  <p>This distinction is so fundamental that every software engineer transitioning to AI needs to internalise it deeply. Let Aryan's story make it concrete.</p>
+
+  <div class="story">
+    <div class="story-label">The War Room, 10:14 AM</div>
+    <p>"Let me give you a concrete example," Priya said, pulling up a sample support ticket on the projector. <em>"Patient complaining of chest pain after starting medication X."</em></p>
+    <p>"In the old world, if I asked you to auto-categorise this ticket, what would you write?"</p>
+    <p>Aryan thought for a second. "An if-else chain. If the ticket contains 'chest pain', categorise as 'urgent medical'. If it contains 'billing', categorise as 'billing'. If it contains 'login', categorise as 'technical'. I'd maintain a keyword list."</p>
+    <p>"And what happens," Priya continued, "when a patient writes 'my sternum is uncomfortable' instead of 'chest pain'? Or they write in Spanish? Or they misspell it 'chets pian'?"</p>
+    <p>Aryan felt the floor shift slightly under his certainty. "It falls through to 'unknown category.' I'd need to add more rules. It'd become thousands of rules. It would still miss things."</p>
+    <p>"Exactly," said Priya. "That's the wall every rule-based system hits. Now watch what happens when we let the machine learn from examples instead of following our rules."</p>
+  </div>
+
+  <!-- FIGURE 1.2 — HTML Paradigm Comparison (replaces ASCII art) -->
+  <div class="paradigm-compare">
+    <!-- Left panel: Traditional Programming -->
+    <div class="pc-panel pc-trad">
+      <div class="pc-panel-heading">Traditional Programming</div>
+      <div class="pc-flow-box">YOU write rules → program applies them → output
+
+if ticket.contains("chest pain")  → CLINICAL
+if ticket.contains("can't log in") → TECHNICAL
+if ticket.contains("wrong charge") → BILLING
+... 2,000 more rules ...
+      </div>
+      <div class="pc-verdict pc-verdict-bad">
+        <strong>✗ The wall:</strong><br>
+        "sternum discomfort" → UNKNOWN (missed)<br>
+        "cobro incorrecto" → UNKNOWN (Spanish not covered)<br>
+        "chets pian" → UNKNOWN (typo not anticipated)<br>
+        Rules rot. The input space is infinite.
+      </div>
+    </div>
+
+    <!-- Right panel: Machine Learning -->
+    <div class="pc-panel pc-ml">
+      <div class="pc-panel-heading">Machine Learning</div>
+      <div class="pc-flow-box">YOU provide labelled examples → algorithm learns → model
+
+Training data (10,000 labelled tickets):
+"chest pain after medication"  → CLINICAL ✓
+"can't access my account"      → TECHNICAL ✓
+"wrong charge on my card"      → BILLING ✓
+... 9,997 more labelled examples ...
+      </div>
+      <div class="pc-verdict pc-verdict-good">
+        <strong>✓ At inference time:</strong><br>
+        "sternum discomfort after Drug X" → CLINICAL (91% conf.)<br>
+        "cobro incorrecto" → BILLING (87% conf.)<br>
+        "chets pian" → CLINICAL (79% conf.)<br>
+        Generalises: learned meaning, not keywords.
+      </div>
+    </div>
+  </div>
+  <p class="diagram-caption">Figure 1.2 — The paradigm shift. Traditional: you enumerate rules; the system is deterministic but brittle. ML: you provide labelled examples; the algorithm learns the pattern and generalises to unseen inputs. Note: confidence percentages are illustrative, not guaranteed — real accuracy depends on data quality, model choice, and domain.</p>
+
+  <p>The practical implications of this shift are profound for a Java developer like Aryan:</p>
+  <ul class="body-list">
+    <li><strong>You stop writing business logic for understanding.</strong> You stop trying to enumerate every synonym for "chest pain" and start feeding the system labelled examples of what urgent tickets look like.</li>
+    <li><strong>Your system can improve with more high-quality labelled data.</strong> More correctly labelled examples generally help the model generalise better — but improvement is not guaranteed. Data quality, label consistency, class balance, and the inherent difficulty of the task all affect outcomes. More data can even degrade performance if the new examples are mislabelled, unrepresentative, or introduce unexpected noise. "More data" is a starting point, not a guarantee.</li>
+    <li><strong>The model generalises.</strong> A well-trained model can correctly categorise a ticket it has never seen before, using meaning rather than keyword matching.</li>
+    <li><strong>Your job description evolves.</strong> As a developer, you shift from "writing rules" to "curating data, selecting models, integrating APIs, and validating outputs."</li>
+  </ul>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Common Misconception</div>
+    <p>Many developers initially think AI replaces programming. It doesn't. You still write Java. You still design APIs, handle exceptions, write tests, and deploy to Kubernetes. What changes is <em>how you solve certain classes of problems</em> — specifically, problems that are too complex to enumerate as rules. The AI is a tool you integrate, not a replacement for your skills.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.4
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-4"><span class="h2-num">1.4</span> Where LLMs Fit: The New Primitive</h2>
+
+  <p>By the end of this textbook, Aryan will have built six production-grade AI systems. All of them are built on one core primitive: the Large Language Model API. Understanding where LLMs sit in the broader landscape helps you know when to use them and when not to.</p>
+
+  <p>An LLM is a Deep Learning model — a very large Transformer neural network — that has been trained on massive amounts of text to predict the next token in a sequence. This simple training objective, when applied at massive scale, produces a model that can reason, answer questions, write code, summarise documents, and hold conversations. The emergent capabilities are genuinely surprising: nobody explicitly taught these models to write Python or explain a drug interaction; they learned these by pattern-matching on vast quantities of human text.</p>
+
+  <p>For Aryan's purposes at MedAssist, LLMs offer something traditional programming never could: the ability to understand and generate natural language in context. A support analyst can describe a patient symptom in any phrasing, and the AI understands the intent. No keyword list required.</p>
+
+  <div class="callout callout-def">
+    <div class="callout-title">Definition — Large Language Model (LLM)</div>
+    <p>A Large Language Model is a Transformer-based neural network with billions of parameters, pre-trained on a large text corpus using next-token prediction as the training objective, and optionally fine-tuned with RLHF (Reinforcement Learning from Human Feedback) to align its outputs with human preferences for helpfulness and safety.</p>
+    <p>"Large" refers to the parameter count — these models contain billions to hundreds of billions of parameters. Exact parameter counts for most frontier models (GPT-4, Claude) are not publicly disclosed by their developers; "large" is a relative term that has grown with each generation of models. What matters practically is what the scale enables: emergent capabilities including multi-step reasoning, code generation, and cross-domain knowledge synthesis that do not appear in smaller models.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.5
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-5"><span class="h2-num">1.5</span> The LLM API: Your Interface to AI Power</h2>
+
+  <div class="story">
+    <div class="story-label">The War Room, 10:47 AM</div>
+    <p>"So how do I actually use it?" Aryan asked. "Do I need to run a neural network on my laptop?"</p>
+    <p>Priya smiled. "No. That's the beauty of it. OpenAI, Anthropic, Google — they've trained these models at a scale none of us could replicate. They expose the result as an HTTP API. You send a JSON payload, they return a JSON response. It looks like any other REST API you've called in your career."</p>
+    <p>She opened a terminal. "One more thing before you touch the keyboard. See this API key?" She pointed to the string on screen. "This never goes in application.properties. It never gets committed to git. If this key leaks, our entire LLM budget is exposed to whoever finds it. API keys live in environment variables. Understood?"</p>
+    <p>Aryan nodded. He had hardcoded a database password once, early in his career. That lesson had stayed with him. This was the same lesson at a larger scale.</p>
+  </div>
+
+  <p>Every LLM API follows the same conceptual flow. Understanding this flow at the HTTP level gives you a mental model that works regardless of which Java framework you use — Spring AI, LangChain4j, or direct RestClient calls.</p>
+
+  <!-- FIGURE 1.3 — HTML API Flow Diagram (replaces ASCII art) -->
+  <div class="api-flow-diagram">
+    <div class="api-flow-steps">
+      <div class="api-step">
+        <div class="api-step-num">1</div>
+        <div class="api-step-title">Build Request</div>
+        <div class="api-step-desc">Your app assembles a messages[] array — system prompt + user input — and POSTs it as JSON with your API key in the Authorization header.</div>
+      </div>
+      <div class="api-step">
+        <div class="api-step-num">2</div>
+        <div class="api-step-title">Provider Processes</div>
+        <div class="api-step-desc">Input tokens are counted. The model runs inference: for each output token, a probability distribution over the vocabulary is computed and sampled. Tokens are generated one at a time.</div>
+      </div>
+      <div class="api-step">
+        <div class="api-step-num">3</div>
+        <div class="api-step-title">Receive Response</div>
+        <div class="api-step-desc">HTTP 200 returns a JSON object with the generated text in choices[0].message.content and billing information in the usage object.</div>
+      </div>
+    </div>
+
+    <div class="api-code-area">
+      <div class="api-code-label">Step 1 — HTTP Request</div>
+      <pre><span class="cmt">// POST https://api.openai.com/v1/chat/completions</span>
+<span class="cmt">// Header: Authorization: Bearer ${OPENAI_API_KEY}  ← env variable ALWAYS</span>
+{
+  <span class="str">"model"</span>: <span class="str">"gpt-4o"</span>,
+  <span class="str">"messages"</span>: [
+    { <span class="str">"role"</span>: <span class="str">"system"</span>,  <span class="str">"content"</span>: <span class="str">"You are a MedAssist support agent."</span> },
+    { <span class="str">"role"</span>: <span class="str">"user"</span>,    <span class="str">"content"</span>: <span class="str">"Patient reports chest pain after Lisinopril."</span> }
+  ],
+  <span class="str">"temperature"</span>: <span class="num">0.3</span>,
+  <span class="str">"max_tokens"</span>: <span class="num">500</span>
+}</pre>
+
+      <div class="api-code-label" style="margin-top:14px">Step 3 — HTTP Response</div>
+      <pre>{
+  <span class="str">"id"</span>: <span class="str">"chatcmpl-abc123"</span>,
+  <span class="str">"choices"</span>: [{
+    <span class="str">"message"</span>: {
+      <span class="str">"role"</span>: <span class="str">"assistant"</span>,
+      <span class="str">"content"</span>: <span class="str">"This may indicate an adverse drug reaction. Please consult..."</span>
+    },
+    <span class="str">"finish_reason"</span>: <span class="str">"stop"</span>
+  }],
+  <span class="str">"usage"</span>: {
+    <span class="str">"prompt_tokens"</span>: <span class="num">42</span>,
+    <span class="str">"completion_tokens"</span>: <span class="num">87</span>,
+    <span class="str">"total_tokens"</span>: <span class="num">129</span>   <span class="cmt">// ← This is what you are BILLED for</span>
+  }
+}</pre>
+    </div>
+
+    <div class="api-spring-row">
+      <div class="api-spring-label">Spring AI abstracts this entire flow into a single fluent call:</div>
+      <code>chatClient.prompt().user(ticketText).call().content()</code>
+      <span style="color:rgba(255,255,255,.5);margin-left:12px;font-size:9pt">↑ One line = the entire HTTP request/response above</span>
+    </div>
+  </div>
+  <p class="diagram-caption">Figure 1.3 — Every LLM API call is an HTTP POST returning JSON. Spring AI (and other Java AI frameworks) abstract the JSON serialisation, auth headers, and response parsing into a single fluent call. The usage object is what you are billed for — track it in production.</p>
+
+  <div class="callout callout-security">
+    <div class="callout-title">Security Rule — API Keys</div>
+    <p><strong>Never hardcode API keys.</strong> The correct Spring Boot pattern is always:<br>
+    <code>spring.ai.openai.api-key: ${OPENAI_API_KEY}</code> in application.yml<br>
+    Set the actual key via environment variable, AWS Secrets Manager, Kubernetes Secret, or Vault.<br>
+    Use a separate key for each environment (dev, staging, production). Never log the key.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1.6
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s1-6"><span class="h2-num">1.6</span> The Six-Project Journey: What You Will Build</h2>
+
+  <p>This programme is not a lecture series — it is a construction project. Every concept you learn, you will apply in one of six progressively complex production-grade systems. By Day 112, Aryan's MedAssist platform will be real, deployed, and monitored.</p>
+
+  <div class="project-grid">
+    <div class="project-card">
+      <div class="project-card-num">Project 1 · Days 31–35</div>
+      <div class="project-card-title">AI Interview Evaluation API</div>
+      <div class="project-card-day">Spring AI 2.1 · Chat · Memory · Streaming</div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-num">Project 2 · Days 46–49</div>
+      <div class="project-card-title">RAG Document Knowledge Base</div>
+      <div class="project-card-day">pgvector · Embeddings · Hybrid Search · RAGAS</div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-num">Project 3 · Days 63–70</div>
+      <div class="project-card-title">AI Workflow Automation Agent</div>
+      <div class="project-card-day">Tool Calling · Multi-Agent · Human Approval</div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-num">Project 4 · Days 83–86</div>
+      <div class="project-card-title">Production-Hardened AI Service</div>
+      <div class="project-card-day">Micrometer · OpenTelemetry · Security · Cost Controls</div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-num">Project 5 · Days 87–89</div>
+      <div class="project-card-title">Enterprise AI Gateway</div>
+      <div class="project-card-day">Spring Cloud Gateway · Rate Limiting · Multi-Provider</div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-num">Project 6 · Days 104–111</div>
+      <div class="project-card-title">Full-Stack Capstone</div>
+      <div class="project-card-day">Angular 22 · SSE Streaming · PWA · E2E Tests</div>
+    </div>
+  </div>
+
+  <p>Every concept in today's chapter connects directly to this journey. The four nested circles explain why LLM APIs exist and why you use them instead of building your own model. The traditional-vs-ML distinction explains why you don't write keyword matching rules for ticket categorisation. The API call flow is literally the first line of code you will write in Project 1.</p>
+
+  <div class="callout callout-prod">
+    <div class="callout-title">Healthcare Engineering Responsibility</div>
+    <p>MedAssist is a medical application. Throughout this textbook, we will return to two non-negotiable responsibilities that come with this domain:</p>
+    <ul>
+      <li><strong>PHI (Protected Health Information) must not appear in debug logs or be sent to external embedding APIs.</strong> Use self-hosted models (Ollama) for PHI data processing.</li>
+      <li><strong>AI outputs must never be presented as clinical fact.</strong> LLMs predict statistically plausible text — they do not look up verified medical databases. Every AI response in a medical context must include appropriate disclaimers and human oversight mechanisms.</li>
+    </ul>
+    <p>These are not suggestions — they are production requirements that we will implement in code.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER SUMMARY
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="ch-summary">
+    <div class="ch-summary-title">Day 1 Summary</div>
+    <ul>
+      <li>AI is the outer domain; ML, Deep Learning, and (modern commercial) Generative AI are progressively specialised disciplines within it. Every LLM you will use — GPT-4o, Claude, Gemini — is a Generative AI system built on Deep Learning, which is a form of Machine Learning.</li>
+      <li>Generative AI is task-defined (its goal is content creation), not technique-defined. Modern commercial GenAI lives inside Deep Learning, but the term describes what a system produces, not how it works.</li>
+      <li>The LLM revolution was enabled by three converging forces reaching critical mass around 2017–2022: internet-scale data, affordable GPU compute, and the Transformer architecture.</li>
+      <li>Traditional programming writes explicit rules. Machine Learning learns patterns from high-quality labelled examples. ML generalises to inputs the programmer never anticipated; rules do not.</li>
+      <li>LLMs are Transformer-based neural networks trained on massive text corpora to predict the next token. The simple training objective produces emergent capabilities: reasoning, code generation, medical text understanding.</li>
+      <li>Every LLM API call is an HTTP POST with a JSON messages array and returns a JSON completion. Spring AI abstracts this into a single fluent method call.</li>
+      <li>API keys must always be stored in environment variables — never hardcoded in source files or committed to git.</li>
+      <li>As an AI engineer in a healthcare context, you are responsible for PHI protection and ensuring AI outputs are never presented as clinical fact without human oversight.</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DAY 1 COMPLETION CHECKLIST
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="checklist">
+    <div class="checklist-title">Day 1 Completion Checklist</div>
+    <ol class="checklist">
+      <li>I can draw the four nested domains (AI → ML → Deep Learning → modern GenAI) from memory and name one real-world example in each domain's exclusive area.</li>
+      <li>I can name the three ingredients (data, compute, algorithms) and explain which 2017 paper enabled the algorithms breakthrough.</li>
+      <li>I can explain the traditional-vs-ML paradigm shift to a non-technical person in under two minutes using the ticket classification example.</li>
+      <li>I can describe what happens during an LLM API call at the HTTP level: what goes in the request body, what comes back, and what the usage object represents.</li>
+      <li>I know the correct Spring Boot pattern for storing an API key (<code>${ENV_VAR}</code> in application.yml) and can explain why hardcoding is prohibited.</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       INTERVIEW Q&A
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="qa-section" id="qa">
+    <div class="qa-heading">Interview Questions &amp; Answers — Chapter 1</div>
+
+    <details>
+      <summary>Q1 · What is the difference between AI, Machine Learning, Deep Learning, and Generative AI?</summary>
+      <div class="qa-body">
+        <p>They form a hierarchy of progressively specialised disciplines. AI is the broadest term — any technique that enables machines to simulate aspects of human intelligence, including hand-coded rule systems, search algorithms, and learning systems. Machine Learning is the sub-discipline where systems learn from data instead of following explicit rules; examples include regression models, random forests, and SVMs. Deep Learning is ML using multi-layered neural networks, which excel at unstructured data like images and text.</p>
+        <p>Generative AI is a task-based category — it describes AI systems whose primary goal is to generate new content (text, images, code, audio, video), as opposed to classifying or predicting from existing data. Modern Generative AI systems — GPT-4o, Claude, Gemini, Stable Diffusion — are predominantly built on Deep Learning architectures (Transformers for LLMs, latent diffusion networks for image models), which is why GenAI is shown within the Deep Learning domain. However, GenAI is defined by its goal, not its technique — early generative approaches like Markov chain text generators predate deep learning. For interview purposes: every LLM is a Generative AI system built on Deep Learning, which is a form of ML, which is a form of AI.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q2 · Why did the LLM revolution happen around 2017–2022 and not earlier?</summary>
+      <div class="qa-body">
+        <p>Three ingredients reached critical mass simultaneously. First, <strong>data</strong>: the internet had accumulated a trillion-word corpus of human text — an unprecedented training resource. Second, <strong>compute</strong>: GPUs designed for graphics proved ideal for the matrix multiplications in neural networks, and cloud providers made GPU clusters rentable by the hour. Third, <strong>algorithms</strong>: the 2017 "Attention Is All You Need" paper introduced the Transformer architecture, which could process text in parallel and capture long-range dependencies that earlier recurrent models struggled with. Remove any one of the three and the revolution could not have happened.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q3 · What is the fundamental difference between traditional programming and machine learning, and when would you choose each?</summary>
+      <div class="qa-body">
+        <p>In traditional programming, a human writes explicit rules (IF-ELSE, regex, decision tables) and the program applies them to inputs. The system is deterministic and debuggable — but it cannot handle cases the programmer did not anticipate. In machine learning, you provide labelled examples and an algorithm infers the patterns automatically. The system generalises to unseen inputs — but its behaviour is probabilistic and harder to explain.</p>
+        <p>Choose traditional programming when rules are finite and enumerable (tax calculation, authentication logic, form validation). Choose ML when the input space is too large or complex to enumerate rules (natural language understanding, image classification, fraud detection). In practice, most production AI systems use <em>both</em>: ML for understanding and generation, traditional programming for the surrounding application logic.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q4 · What is an LLM, in one sentence suitable for a non-technical stakeholder?</summary>
+      <div class="qa-body">
+        <p>An LLM (Large Language Model) is a software system trained on hundreds of billions of words of human text that can understand questions asked in plain English and generate relevant, coherent responses — essentially a very powerful text-completion engine that has learned enough about language and knowledge to answer questions, write summaries, and assist with complex reasoning tasks.</p>
+        <p>For a technical audience: an LLM is a Transformer-based neural network with billions of parameters, pre-trained on a large text corpus using next-token prediction as the training objective, and optionally fine-tuned with RLHF (Reinforcement Learning from Human Feedback) to align its outputs with human preferences for helpfulness and safety.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q5 · What are the professional risks of deploying an LLM in a healthcare application? Name at least three.</summary>
+      <div class="qa-body">
+        <p>At minimum, a healthcare LLM deployment faces these risks:</p>
+        <ol>
+          <li><strong>Hallucination presenting as clinical advice.</strong> An LLM confidently states an incorrect drug interaction, medication dosage, or contraindication. If the output is displayed without disclaimer, a patient or clinician may act on wrong information with life-threatening consequences.</li>
+          <li><strong>PHI exposure.</strong> Patient text sent to an external LLM API (OpenAI, Anthropic, etc.) may be used in training or retained in provider logs, violating HIPAA and causing a reportable data breach. Mitigation: use self-hosted models (Ollama) for any input that may contain PHI, or strip PHI before sending to external APIs.</li>
+          <li><strong>Observation data leaking PHI.</strong> Spring AI by default includes prompts and completions in distributed tracing spans (Micrometer/OpenTelemetry). In production, <code>spring.ai.observation.include-prompt: false</code> and <code>spring.ai.observation.include-completion: false</code> must be set explicitly. Failure to do so means PHI may appear in Jaeger, Tempo, or Grafana dashboards accessible to engineers who have no need to see patient data.</li>
+          <li><strong>Implicit trust in AI output.</strong> Developers sometimes display LLM responses without validation layers. For medical applications, every AI-generated recommendation requires either a retrieval-grounded source citation, a human review gate, or an explicit "AI-generated, not clinical advice" disclaimer — ideally all three.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q6 · What is a "token" in the context of LLMs, and why does token count matter to a Java developer?</summary>
+      <div class="qa-body">
+        <p>A token is the basic unit of text that an LLM processes. Tokens are roughly 3–4 characters of English text on average — not necessarily full words. "healthcare" is one token; "uncharacteristically" may be two or three tokens; a space is part of the following token in most tokenisers. Common English words like "the" and "is" are single tokens; rare or technical words may be split into multiple tokens.</p>
+        <p>Token count matters to a Java developer for three practical reasons:</p>
+        <ul>
+          <li><strong>Billing:</strong> LLM providers charge per token (input and output separately). A system that sends large system prompts or long conversation histories can burn through token budget quickly. Tracking <code>usage.total_tokens</code> from every response and attributing it to tenants or use cases is a production requirement.</li>
+          <li><strong>Context window limits:</strong> Every LLM has a maximum context window (GPT-4o: 128K tokens; Claude Sonnet: 200K tokens). Exceeding the context window throws an error. If you're feeding conversation history or documents into prompts, you must implement a strategy to keep total tokens within the limit.</li>
+          <li><strong>Latency:</strong> Output tokens are generated sequentially, one at a time. A response that generates 1,000 tokens takes proportionally longer than one that generates 100. Setting <code>max_tokens</code> appropriately and using streaming (Flux/SSE) prevents timeout issues for long responses.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q7 · What is the difference between a system prompt and a user prompt?</summary>
+      <div class="qa-body">
+        <p>Both are messages in the <code>messages</code> array of an LLM API request, distinguished by their <code>role</code> field:</p>
+        <p>A <strong>system prompt</strong> (role: "system") is written by the application developer. It establishes the LLM's persona, constraints, and context before the conversation begins. The user never sees it directly. Example: "You are MedAssist, a healthcare support assistant. You help patients with questions about their medications and appointments. You never provide clinical diagnoses. All responses must include a disclaimer that this is not medical advice."</p>
+        <p>A <strong>user prompt</strong> (role: "user") represents the end-user's input. It is the question or instruction the person typed. Example: "I forgot to take my morning dose of Lisinopril. Should I take it now?"</p>
+        <p>The distinction matters for security: a system prompt is developer-controlled and sets guardrails. User input is untrusted and must be treated as potentially adversarial (prompt injection). Never interpolate raw user input directly into the system prompt — this opens a prompt injection vulnerability where a malicious user can override your system-level instructions.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q8 · What application-level safeguards can mitigate a confident but factually wrong LLM output?</summary>
+      <div class="qa-body">
+        <p>Low temperature does NOT fix hallucination — it reduces output variation but the model can still be confidently wrong at temperature 0.0. The effective safeguards are:</p>
+        <ul>
+          <li><strong>Retrieval-Augmented Generation (RAG):</strong> Provide the LLM with retrieved facts from a verified source (clinical guidelines, drug database) as part of the prompt. The model is instructed to base its answer only on the provided context. Answers that cannot be grounded in context are declined.</li>
+          <li><strong>Source citation requirement:</strong> Instruct the model to cite the specific document and passage that supports each claim. Citations that cannot be verified signal a hallucination risk.</li>
+          <li><strong>Human review gate:</strong> For high-stakes decisions (clinical triage, medication changes), route AI-drafted responses through a human reviewer before sending to the patient.</li>
+          <li><strong>Confidence scoring — with an important caveat:</strong> Some LLM APIs and frameworks allow asking the model to rate its own certainty, or return structured output that includes a confidence field. <strong>LLM-generated confidence scores are not calibrated probabilities.</strong> A model can assign high confidence to a hallucinated answer because it generates the confidence score using the same next-token prediction mechanism that produced the hallucination. Treat self-reported LLM confidence as a soft signal to investigate further, never as a reliable indicator of factual correctness. External grounding (RAG, source citation, human review) is far more reliable than internal confidence.</li>
+          <li><strong>Explicit disclaimers in every response:</strong> Every AI-generated response in the medical UI must include visible text: "This is AI-generated content and is not a substitute for professional medical advice."</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q9 · What is the difference between a foundation model and a fine-tuned model?</summary>
+      <div class="qa-body">
+        <p>A <strong>foundation model</strong> (also called a base model or pre-trained model) has been trained on a large general corpus using self-supervised learning (next-token prediction). It has broad general knowledge but is not specifically optimised for any particular task or domain. GPT-4 base, Llama 3 base, and Mistral base are foundation models.</p>
+        <p>A <strong>fine-tuned model</strong> starts from a foundation model and is further trained on a smaller, domain-specific dataset to specialise its behaviour. Fine-tuning can teach a model to consistently follow a specific output format, to stay within a narrow domain (radiology reports, legal contracts), or to adopt a specific persona or tone. Medical fine-tunes like BioMedLM or ClinicalBERT are examples.</p>
+        <p>As a Java developer using LLM APIs, you will interact with instruction-tuned foundation models (GPT-4o, Claude, Gemini) rather than raw base models. Instruction tuning is a form of fine-tuning that teaches the model to follow instructions and have a helpful conversation — it is what makes a base model into an assistant. Fine-tuning on custom data is an advanced topic covered later in this programme (Chapter 41).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q10 · Why must API keys never be hardcoded in application.properties, and what is the correct Spring Boot pattern?</summary>
+      <div class="qa-body">
+        <p>API keys are authentication credentials with real financial and security consequences. Hardcoding them in source files creates several risks:</p>
+        <ul>
+          <li><strong>Git history exposure:</strong> Once a key is committed, it exists in the repository's full history even after deletion. GitHub automatically scans public repositories for known API key patterns and notifies providers — the key can be invalidated within seconds of an accidental push.</li>
+          <li><strong>Shared across environments:</strong> A hardcoded key is the same in dev, staging, and production. A mistake in dev can burn through production quota.</li>
+          <li><strong>No rotation strategy:</strong> Hardcoded keys cannot be rotated without a code deployment.</li>
+        </ul>
+        <p>The correct Spring Boot pattern:</p>
+        <p><code>spring.ai.openai.api-key: ${OPENAI_API_KEY}</code></p>
+        <p>Spring Boot resolves <code>${ENV_VAR}</code> placeholders from environment variables at startup. Set the actual key value via: OS environment variable for local development; Kubernetes Secret mounted as env var in containers; AWS Secrets Manager / Azure Key Vault / HashiCorp Vault for production. Never log the key — ensure your logging configuration excludes <code>spring.ai.openai.api-key</code> from any actuator endpoint exposure.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       EXERCISES
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="exercises" id="exercises">
+    <div class="exercises-title">Exercises — Day 1</div>
+    <ol style="padding-left:20px">
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Diagram from memory.</strong> Close this document. Draw the four nested domains on paper. Write one real-world product example inside each domain's exclusive area (not the ones from this chapter). Check your answer against Figure 1.1.</li>
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Rules vs ML in your own work.</strong> Find three problems in your current or previous job that were solved with traditional programming (IF-ELSE / rules / regex). Restate each as an ML task: what would the input features be? What would the label be? What would constitute "enough" training data?</li>
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Observe LLM variability.</strong> Visit the OpenAI Playground, Anthropic Claude.ai, or Google AI Studio and ask the same question three times consecutively: "What is the recommended first-line treatment for type 2 diabetes?" Notice that answers differ slightly each time. Write down: (a) what changed, (b) what stayed the same, (c) a hypothesis for why this happens. (We'll explain the mechanism precisely in Chapter 8.)</li>
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Primary source.</strong> Read the abstract and introduction of the 2017 paper "Attention Is All You Need" (find it on arxiv.org/abs/1706.03762). You don't need to understand the mathematics. Note: who wrote it, what problem they claim to solve, and what year it came out. This paper is the founding document of the LLM era.</li>
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Healthcare AI proposal.</strong> Write a one-paragraph recommendation to a healthcare executive who has asked: "Should we use AI for our patient support tickets?" Your paragraph must state concretely: (a) one thing AI will handle well, (b) one thing AI cannot do without human oversight, and (c) one risk specific to healthcare that the team must address before launch. Be specific — not "AI is good at language understanding" but, for example, "AI can categorise tickets by type and urgency level given sufficient labelled training data."</li>
+      <li style="margin-bottom:10px; line-height:1.75"><strong>Cost calculation.</strong> Visit the pricing page of one LLM provider (openai.com/pricing, anthropic.com/pricing, or cloud.google.com/vertex-ai/pricing). Find the input token price and output token price for one mid-tier model. Then calculate: MedAssist processes 800 support tickets per day. Each ticket is approximately 150 words (input) and the AI response is 100 words (output). What is the estimated daily cost to AI-handle all tickets? What is the monthly cost? How does this compare to the cost of one human support analyst hour?</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       REFERENCES
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="references" id="references">
+    <div class="references-title">Authoritative References — Chapter 1</div>
+    <ol>
+      <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <cite>Attention is All You Need.</cite> Advances in Neural Information Processing Systems, 30. — <em>The founding paper of the Transformer architecture. Every LLM in production today is a descendant of this work.</em> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org/abs/1706.03762</a></li>
+      <li>Brown, T., Mann, B., Ryder, N., et al. (2020). <cite>Language Models are Few-Shot Learners.</cite> Advances in Neural Information Processing Systems, 33. — <em>The GPT-3 paper demonstrating emergent few-shot capabilities at scale.</em> <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arxiv.org/abs/2005.14165</a></li>
+      <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <cite>Deep Learning.</cite> MIT Press. — <em>The standard reference textbook for deep learning mathematics. Free online.</em> <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">deeplearningbook.org</a></li>
+      <li>Russell, S. &amp; Norvig, P. (2020). <cite>Artificial Intelligence: A Modern Approach</cite> (4th ed.). Pearson. — <em>The definitive AI textbook. Companion site with errata, exercises, and supplementary materials.</em> <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">aima.cs.berkeley.edu</a></li>
+      <li>OWASP. (2025). <cite>OWASP Top 10 for Large Language Model Applications.</cite> OWASP Foundation. — <em>The authoritative security reference for LLM-powered applications. Covers prompt injection, sensitive information disclosure, and overreliance. Essential reading before deploying LLMs in production.</em> <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">owasp.org/www-project-top-10-for-large-language-model-applications</a></li>
+      <li>Spring AI Reference Documentation. (2026). <cite>Spring AI 2.1.x Reference Guide.</cite> VMware (Broadcom). — <em>The official Spring AI documentation covering ChatClient, advisors, memory, tool calling, and observability.</em> <a href="https://docs.spring.io/spring-ai/reference/" target="_blank" rel="noopener">docs.spring.io/spring-ai/reference</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DAY NAVIGATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="day-nav">
+    <a href="AI_Engineering_Day2_Gold.html">Day 2: What Is an LLM? &#8594;</a>
+  </div>
+
+</div><!-- /chapter -->
+</div><!-- /wrapper -->
+
+
+<footer class="site-footer"><p>&copy; 2026 Tajuddin Syed &nbsp;&middot;&nbsp; Educational Reference Edition v1.0</p></footer>
+</body>
+</html>
