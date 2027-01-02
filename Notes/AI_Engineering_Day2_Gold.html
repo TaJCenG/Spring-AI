@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tajuddin Syed">
+<meta name="description" content="AI Engineering: A 112-Day Programme. Educational Reference Edition, Version 1.0. Chapter. Author: Tajuddin Syed. Published 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — What Is an LLM? | AI Engineering · 112-Day Programme</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Georgia,serif;font-size:11pt;color:#1a1a1a;background:#f5f5f0;line-height:1.75}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0B1F4B;color:#fff;display:flex;align-items:center;height:52px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav-title{padding:0 24px;font-size:11pt;font-weight:700;color:#fff;border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;min-width:220px}
+.topnav-title span{color:#F59E0B}
+.topnav-links{display:flex;overflow-x:auto}
+.topnav-links a{padding:0 16px;height:52px;display:flex;align-items:center;color:rgba(255,255,255,.7);text-decoration:none;font-size:9pt;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.topnav-links a:hover,.topnav-links a.active{color:#fff;border-bottom-color:#F59E0B}
+.wrapper{max-width:900px;margin:0 auto;padding:80px 32px 80px}
+.cover{background:linear-gradient(135deg,#0B1F4B 0%,#1a3a7a 60%,#0B1F4B 100%);color:#fff;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 40px;margin:-80px -32px 48px}
+.cover-badge{background:#F59E0B;color:#0B1F4B;font-size:8.5pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:3px;margin-bottom:20px}
+.cover-day{font-size:13pt;font-weight:800;color:#F59E0B;letter-spacing:1px;margin-bottom:6px}
+.cover-title{font-size:26pt;font-weight:800;line-height:1.2;color:#fff;margin-bottom:8px}
+.cover-title span{color:#F59E0B}
+.cover-subtitle{font-size:11pt;color:rgba(255,255,255,.7);font-style:italic}
+.chapter{background:#fff;border-radius:10px;padding:48px 52px;margin-bottom:48px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.ch-eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:8px}
+.ch-number{font-size:48pt;font-weight:900;line-height:1;color:#F0F4FF;margin-bottom:-10px;font-family:'Segoe UI',Arial,sans-serif}
+.ch-title{font-size:20pt;font-weight:800;line-height:1.25;color:#0B1F4B;margin-bottom:10px;border-bottom:3px solid #F59E0B;padding-bottom:14px}
+.ch-meta{font-size:9pt;color:#888;margin-bottom:32px;display:flex;gap:20px;flex-wrap:wrap}
+.ch-meta span{display:flex;align-items:center;gap:6px}
+.ch-meta .dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;flex-shrink:0}
+.objectives{background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid #2563EB;border-radius:6px;padding:18px 22px;margin-bottom:32px}
+.objectives-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#1D4ED8;margin-bottom:12px}
+.objectives ul{padding-left:18px}
+.objectives li{font-size:10pt;color:#1E3A5F;margin-bottom:5px;line-height:1.5}
+.prereq-box{background:#F0FDF4;border:1px solid #86EFAC;border-left:4px solid #22C55E;border-radius:6px;padding:14px 18px;margin-bottom:28px}
+.prereq-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#15803D;margin-bottom:8px}
+.prereq-box p{font-size:10pt;color:#166534;margin-bottom:0;line-height:1.5}
+.story{background:#FFFBF0;border-left:4px solid #F59E0B;border-radius:0 6px 6px 0;padding:20px 26px;margin:28px 0;font-style:italic;font-size:10.5pt;color:#3D2B00;line-height:1.8}
+.story p{margin-bottom:10px}
+.story p:last-child{margin-bottom:0}
+.story-label{font-size:8pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#B45309;margin-bottom:10px;font-style:normal;display:flex;align-items:center;gap:6px}
+.story-label::before{content:'◆'}
+h2{font-size:15pt;font-weight:800;color:#0B1F4B;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid #E5E7EB;display:flex;align-items:center;gap:10px}
+h2 .h2-num{background:#0B1F4B;color:#F59E0B;font-size:9pt;font-weight:800;padding:3px 10px;border-radius:4px;flex-shrink:0}
+h3{font-size:12.5pt;font-weight:700;color:#1E3A5F;margin:24px 0 10px}
+h4{font-size:11pt;font-weight:700;color:#374151;margin:18px 0 8px}
+p{margin-bottom:14px;line-height:1.8}
+pre{background:#1E1E2E;color:#CDD6F4;font-family:'Consolas','Courier New',monospace;font-size:9.5pt;line-height:1.6;padding:20px 24px;border-radius:8px;overflow-x:auto;margin:18px 0;white-space:pre-wrap;word-break:break-all}
+.code-title{background:#313244;color:#89DCEB;font-family:'Consolas','Courier New',monospace;font-size:8.5pt;font-weight:700;padding:7px 18px;border-radius:8px 8px 0 0;margin-bottom:-10px;margin-top:18px}
+.code-title + pre{border-radius:0 0 8px 8px;margin-top:0}
+.kw{color:#CBA6F7}.str{color:#A6E3A1}.cmt{color:#6C7086;font-style:italic}.ann{color:#FAB387}.typ{color:#89DCEB}.num{color:#FAB387}.fn{color:#89B4FA}
+code{background:#F3F4F6;padding:2px 6px;border-radius:3px;font-family:'Consolas',monospace;font-size:9.5pt;color:#374151}
+.callout{border-radius:8px;padding:18px 22px;margin:24px 0}
+.callout-title{font-size:9pt;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.callout-insight{background:#F0FDF4;border:1px solid #86EFAC;border-left:4px solid #22C55E}
+.callout-insight .callout-title{color:#15803D}
+.callout-warning{background:#FFF7ED;border:1px solid #FDBA74;border-left:4px solid #F97316}
+.callout-warning .callout-title{color:#C2410C}
+.callout-prod{background:#EFF6FF;border:1px solid #93C5FD;border-left:4px solid #3B82F6}
+.callout-prod .callout-title{color:#1D4ED8}
+.callout-def{background:#FAF5FF;border:1px solid #D8B4FE;border-left:4px solid #9333EA}
+.callout-def .callout-title{color:#7E22CE}
+.callout-security{background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626}
+.callout-security .callout-title{color:#991B1B}
+.callout-curriculum{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706}
+.callout-curriculum .callout-title{color:#92400E}
+.callout p,.callout li{font-size:10pt;line-height:1.65;margin-bottom:6px}
+.callout ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:10pt}
+th{background:#0B1F4B;color:#F59E0B;text-align:left;padding:10px 14px;font-weight:700;font-size:9pt}
+td{padding:9px 14px;border-bottom:1px solid #E5E7EB;vertical-align:top}
+tr:nth-child(even){background:#F9FAFB}
+tr:hover{background:#EFF6FF}
+.qa-section{margin-top:40px}
+.qa-heading{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#0B1F4B;margin-bottom:16px;padding:10px 16px;background:#F0F4FF;border-radius:6px;display:flex;align-items:center;gap:8px}
+details{border:1px solid #E5E7EB;border-radius:8px;margin-bottom:10px;overflow:hidden}
+details[open]{border-color:#2563EB}
+summary{padding:14px 18px;cursor:pointer;font-weight:600;font-size:10.5pt;color:#0B1F4B;background:#F9FAFB;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▶';font-size:8pt;color:#F59E0B;transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{background:#EFF6FF;color:#1D4ED8}
+.qa-body{padding:16px 20px;font-size:10.5pt;line-height:1.75;color:#374151;background:#fff}
+.qa-body p{margin-bottom:10px}
+.qa-body p:last-child{margin-bottom:0}
+.qa-body code{background:#F3F4F6;padding:2px 6px;border-radius:3px;font-family:'Consolas',monospace;font-size:9.5pt;color:#374151}
+.qa-body ul,.qa-body ol{padding-left:20px;margin-bottom:10px}
+.qa-body li{margin-bottom:5px}
+.exercises{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:22px 26px;margin-top:32px}
+.exercises-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#374151;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ch-summary{background:linear-gradient(135deg,#0B1F4B,#1a3a7a);color:#fff;border-radius:8px;padding:22px 26px;margin-top:36px}
+.ch-summary-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#F59E0B;margin-bottom:12px}
+.ch-summary ul{padding-left:18px}
+.ch-summary li{font-size:10.5pt;color:rgba(255,255,255,.85);margin-bottom:6px;line-height:1.6}
+.checklist{background:#FAFAF5;border:2px solid #F59E0B;border-radius:8px;padding:22px 26px;margin-top:32px}
+.checklist-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#92400E;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.checklist ol{padding-left:0;list-style:none}
+.checklist li{font-size:10.5pt;color:#374151;margin-bottom:10px;line-height:1.65;display:flex;align-items:flex-start;gap:10px}
+.checklist li::before{content:'☐';color:#F59E0B;font-size:14pt;flex-shrink:0;line-height:1.3}
+.references{background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:22px 26px;margin-top:32px}
+.references-title{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#374151;margin-bottom:14px}
+.references ol{padding-left:20px}
+.references li{font-size:10pt;color:#374151;margin-bottom:8px;line-height:1.65}
+.references a{color:#2563EB;text-decoration:none}
+.references a:hover{text-decoration:underline}
+.references cite{font-style:italic;color:#555}
+.day-nav{display:flex;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid #E5E7EB}
+.day-nav a{text-decoration:none;background:#0B1F4B;color:#fff;font-size:10pt;font-weight:700;padding:10px 20px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.day-nav a:hover{background:#1a3a7a}
+ul.body-list{padding-left:20px;margin-bottom:16px}
+ul.body-list li{margin-bottom:8px;line-height:1.75}
+
+/* ── Diagram caption ───────────────────────────────────────── */
+.diagram-caption{font-size:9pt;color:#666;text-align:center;margin-top:6px;margin-bottom:20px;font-style:italic;line-height:1.5}
+
+/* ── Pre-training flow diagram (Figure 2.1) ─────────────────── */
+.pretrain-flow{background:#0B1F4B;border-radius:10px;padding:28px 32px;margin:20px 0;overflow-x:auto}
+.pretrain-label{font-size:8pt;font-weight:700;color:#89DCEB;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.pretrain-stages{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:4px}
+.pt-stage{display:flex;flex-direction:column;align-items:center;min-width:120px;flex:1}
+.pt-box{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:8px;padding:12px 10px;text-align:center;width:100%}
+.pt-box-title{font-size:9pt;font-weight:700;color:#F59E0B;margin-bottom:4px}
+.pt-box-desc{font-size:8pt;color:rgba(255,255,255,.65);line-height:1.4}
+.pt-arrow{display:flex;align-items:center;justify-content:center;padding:0 6px;padding-top:22px;color:#F59E0B;font-size:14pt;font-weight:700;flex-shrink:0}
+.pt-arrow-down{display:flex;flex-direction:column;align-items:center;color:#F59E0B;font-size:14pt;font-weight:700;padding:4px 0}
+.pretrain-row2{display:flex;align-items:flex-start;gap:0;overflow-x:auto;margin-top:0;justify-content:flex-end}
+.pretrain-note{font-size:8.5pt;color:rgba(255,255,255,.55);margin-top:14px;line-height:1.5}
+
+/* ── Model vs Application diagram (Figure 2.2) ─────────────────── */
+.model-app-diagram{background:#0B1F4B;border-radius:10px;padding:28px 32px;margin:20px 0;overflow-x:auto}
+.model-app-label{font-size:8pt;font-weight:700;color:#89DCEB;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.model-app-cols{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:center}
+.ma-col{padding:6px}
+.ma-box{border-radius:8px;padding:16px 18px}
+.ma-box-provider{background:rgba(29,78,216,.35);border:1.5px solid #3B82F6}
+.ma-box-app{background:rgba(22,101,52,.35);border:1.5px solid #22C55E}
+.ma-title{font-size:9.5pt;font-weight:800;color:#F59E0B;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ma-item{font-size:9pt;color:rgba(255,255,255,.8);margin-bottom:5px;display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.ma-item::before{content:'▪';color:#F59E0B;flex-shrink:0;margin-top:1px}
+.ma-middle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.ma-http{background:rgba(245,158,11,.15);border:1.5px solid #F59E0B;border-radius:6px;padding:8px 12px;text-align:center}
+.ma-http-label{font-size:8pt;font-weight:700;color:#F59E0B;white-space:nowrap}
+.ma-http-sub{font-size:7.5pt;color:rgba(255,255,255,.5)}
+.ma-arrow{color:#F59E0B;font-size:12pt;text-align:center}
+.ma-note{font-size:9pt;color:rgba(255,255,255,.55);margin-top:14px;line-height:1.5}
+@media(max-width:620px){.model-app-cols{grid-template-columns:1fr}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* -- Author attribution -- */
+.cover-author{font-size:9.5pt;color:rgba(255,255,255,.65);font-weight:500;margin-top:10px;letter-spacing:.3px}
+.site-footer{background:#0B1F4B;color:rgba(255,255,255,.45);text-align:center;padding:14px 24px;font-size:9pt}
+.site-footer p{margin:0;line-height:1.5}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Day 2 — What Is an LLM?</h1>
+
+
+<nav class="topnav">
+  <div class="topnav-title">AI <span>Engineering</span> · Day 2</div>
+  <div class="topnav-links">
+    <a href="#overview">Overview</a>
+    <a href="#s2-1">2.1 Language Model</a>
+    <a href="#s2-2">2.2 Why Large?</a>
+    <a href="#s2-3">2.3 How LLMs Learn</a>
+    <a href="#s2-4">2.4 Can &amp; Cannot</a>
+    <a href="#s2-5">2.5 Model vs App</a>
+    <a href="#s2-6">2.6 Java Integration</a>
+    <a href="#qa">Interview Q&amp;A</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#references">References</a>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<div class="cover">
+  <div class="cover-badge">AI Engineering · 112-Day Programme</div>
+  <div class="cover-day">Day 2 of 112 &nbsp;·&nbsp; Phase 1: AI Fundamentals &nbsp;·&nbsp; Week 1</div>
+  <div class="cover-title">What Is an <span>LLM</span>?</div>
+  <div class="cover-subtitle">Language, Scale, Learning, and the Architecture of Modern AI Products</div>
+  <div class="cover-author">By Tajuddin Syed</div>
+</div>
+
+<!-- ═══════════════════════ CHAPTER HEADER ═══════════════════════ -->
+<div class="chapter" id="overview">
+  <div class="ch-eyebrow">Part I · AI Fundamentals · Chapter 2</div>
+  <div class="ch-number">02</div>
+  <div class="ch-title">What Is an LLM?</div>
+  <div class="ch-meta">
+    <span><span class="dot"></span>Day 2 of 112</span>
+    <span><span class="dot"></span>~45 min reading · ~90 min with exercises</span>
+    <span><span class="dot"></span>Difficulty: Beginner</span>
+    <span><span class="dot"></span>Phase 1 · Week 1 · AI Fundamentals</span>
+  </div>
+
+  <div class="prereq-box">
+    <div class="prereq-title">Prerequisites</div>
+    <p>Day 1 — you should understand the four AI rings (AI ⊃ ML ⊃ DL ⊃ Generative AI), that neural networks learn from data via gradient descent, and that an LLM API call is a secure HTTP POST with the API key in an environment variable — never hardcoded.</p>
+  </div>
+
+  <div class="objectives">
+    <div class="objectives-title">Learning Objectives — By the end of Day 2 you will be able to</div>
+    <ul>
+      <li>Explain what a <em>language model</em> is and why the word "language" is technically precise</li>
+      <li>Describe what makes a language model "large" — both training data scale and parameter count</li>
+      <li>Explain how LLMs learn from text through self-supervised pre-training and instruction fine-tuning</li>
+      <li>List at least five things LLMs can do reliably and three things they fundamentally cannot guarantee</li>
+      <li>Distinguish an AI <em>model</em> from an AI-<em>powered application</em> and explain why the distinction matters for production safety</li>
+      <li>Describe how a Java Spring Boot application communicates with a hosted LLM via HTTP</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       STORY OPENING
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="story">
+    <div class="story-label">MedAssist HQ, Day 2 — 2:00 PM</div>
+    <p>Aryan had spent the past few days writing code against the OpenAI API. He'd written the conversation handler, configured the system prompt, wired up the Spring Boot service. He knew the endpoints, he knew the JSON shapes. He thought he knew the technology.</p>
+    <p>Then Dr Mehta walked in.</p>
+    <p>Dr Mehta was the Clinical Lead — fifteen years in emergency medicine, now overseeing MedAssist's first deployment in the hospital's patient portal. She sat down across from Aryan and folded her hands on the table.</p>
+    <p>"Before my patients see this, I want you to explain to me what it actually is." She put a printout on the table. Three different answers to the same question about a medication, all plausible, all different. "I didn't ask it three different questions. I asked the same question three times. If this thing doesn't even give the same answer twice, how is it not dangerous?"</p>
+    <p>Aryan started to say "it's a neural network that —" and stopped himself. He realized he'd been building on a foundation he hadn't fully understood. He said the only honest thing: "Let me walk through this properly."</p>
+    <p>That afternoon, Priya helped him build the conceptual model that every AI engineer needs before writing a single line of production code.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.1: WHY "LANGUAGE MODEL"?
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-1"><span class="h2-num">2.1</span> Why "Language Model"? The Mathematics Behind the Name</h2>
+
+  <p>The word <strong>model</strong> in "language model" is a precise mathematical term. A model, in statistics and machine learning, is a function that assigns probabilities to outcomes. A <strong>language model</strong> assigns probabilities to sequences of text.</p>
+
+  <p>More precisely: given the words that have appeared so far in a text, a language model assigns a probability to every possible next word (or word fragment — we will cover this in Day 3). The model answers the question: <em>"Given everything written so far, what text is likely to come next?"</em></p>
+
+  <div class="callout callout-def">
+    <div class="callout-title">Definition — Language Model</div>
+    <p>A <strong>language model</strong> is a mathematical function that assigns a probability distribution over possible continuations of a text. Given the prefix "The patient reports chest", a language model assigns probabilities to every possible next word in its vocabulary — "pain" (high probability), "X-rays" (moderate), "discomfort" (high), "happiness" (low), and so on.</p>
+    <p>An LLM uses this same probability mechanism, but at massive scale and over subword units called <em>tokens</em> (covered in Day 3), producing capabilities that go far beyond simple text prediction.</p>
+  </div>
+
+  <p>This definition has an important consequence. An LLM is not a database. It does not look things up. It does not retrieve facts from a knowledge store. It computes: given this prefix of text, what is the most statistically plausible continuation? When it generates a correct medical explanation, it is because correct medical text dominated its training data for that context. When it generates a plausible-sounding but false statement, it is because that text pattern was statistically plausible — not because it checked a fact and got it wrong.</p>
+
+  <div class="story">
+    <div class="story-label">The War Room, 2:15 PM</div>
+    <p>"So when I ask it 'What is the maximum dose of metformin?'" Aryan said, working through the idea, "it's not looking it up. It's completing a sentence?"</p>
+    <p>"Exactly," Priya said. "It's answering: 'given the text of that question, what does text that answers that question usually look like?' And in its training data — which includes millions of medical documents, clinical guidelines, drug databases — the answer was almost always correct. So it's usually right. But it's right for a statistical reason, not an epistemic one."</p>
+    <p>Aryan sat with this. "So if something is <em>usually</em> written correctly in medical literature, it will usually give the right answer. But if it's not well-represented in its training data, it will hallucinate something plausible."</p>
+    <p>"Exactly. Now you understand why Dr Mehta's question isn't paranoid — it's exactly the right engineering question."</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.2: WHY "LARGE"?
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-2"><span class="h2-num">2.2</span> Why "Large"? Scale, Parameters, and Emergent Capability</h2>
+
+  <p>Language models have existed for decades — from simple n-gram models in the 1990s to neural language models in the 2000s. What changed with LLMs is <strong>scale</strong>, along two dimensions: training data and learnable parameters.</p>
+
+  <h3>Scale of Training Data</h3>
+  <p>Early language models were trained on tens of millions of words. Modern LLMs are trained on <strong>hundreds of billions to trillions of tokens</strong> — text sourced from web pages, books, academic papers, code repositories, medical literature, legal documents, and more. The training corpus for GPT-3 was approximately 570 GB of filtered web text plus books and Wikipedia. By GPT-4 and subsequent generations, the corpora are orders of magnitude larger and more curated.</p>
+
+  <p>For MedAssist, this scale matters: the base model has seen enormous quantities of clinical documentation, drug references, medical research, and patient communication examples — which is why it can generate plausible medical text. It also means it has seen misinformation, outdated guidelines, and low-quality medical writing — which is why it cannot be trusted without safeguards.</p>
+
+  <h3>Scale of Parameters</h3>
+  <p>Parameters are the learnable numbers inside the neural network — the values that are adjusted during training to minimise prediction error. Early neural language models had millions of parameters. Modern LLMs have <strong>billions to hundreds of billions</strong>. GPT-3 had 175 billion parameters. Estimates for GPT-4 range higher. Open-source models like Llama 3 come in sizes from 8B to 70B+ parameters, with trade-offs between capability and hardware requirements.</p>
+
+  <div class="table-wrap"><table>
+    <tr><th>Model Generation</th><th>Approximate Parameters</th><th>Training Data Scale</th><th>Key Capability Leap</th></tr>
+    <tr><td>GPT-1 (2018)</td><td>117 million</td><td>~1 billion words</td><td>Fine-tuning on downstream tasks</td></tr>
+    <tr><td>GPT-2 (2019)</td><td>1.5 billion</td><td>~40 billion words</td><td>Coherent long-form text generation</td></tr>
+    <tr><td>GPT-3 (2020)</td><td>175 billion</td><td>~570 GB filtered web</td><td>Few-shot learning without fine-tuning</td></tr>
+    <tr><td>GPT-4 / Claude 3 era (2023+)</td><td>Undisclosed — not publicly released by any lab in this generation</td><td>Trillions of tokens</td><td>Complex reasoning, multimodal, instruction following</td></tr>
+  </table></div>
+  <p style="font-size:9pt;color:#666;font-style:italic">Model parameter counts for GPT-4 and later generations are not publicly disclosed. The figures above for earlier models are from published papers. Always treat parameter count estimates for undisclosed models as speculative.</p>
+
+  <h3>Emergent Capabilities</h3>
+  <p>One of the more striking findings from scaling research is that some capabilities have been observed appearing above certain scale thresholds — they are not present in smaller models and are difficult to predict by extrapolating performance curves from smaller models. These are called <strong>emergent capabilities</strong>. Examples documented in the literature include arithmetic, logical reasoning, code generation, translation, and question answering. <em>Note: the precise nature of emergence is actively debated — some researchers argue apparent emergence depends on the choice of evaluation metric (Schaeffer et al., 2023) rather than a discontinuous capability jump. Treat emergence as an observed pattern to be aware of, not a fully characterised law.</em></p>
+
+  <div class="callout callout-insight">
+    <div class="callout-title">Key Insight — Emergent Capability</div>
+    <p>One compelling hypothesis: to predict the next token accurately across the full breadth of human writing — medical text, legal text, mathematics, code, philosophy — a sufficiently large model may develop internal representations that are useful for those domains. Scale applied to prediction, applied to data rich in domain knowledge, can produce domain-useful representations as a by-product. This is an inference from observed capability rather than a confirmed causal account — the internal representations of LLMs are not fully interpretable, and the mechanisms behind specific capabilities remain an active research area.</p>
+    <p>This is both the strength and the risk of LLMs. The same mechanism that produces impressive generalisation also produces confident-sounding text in domains where the training data was sparse, contradictory, or incorrect.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.3: HOW LLMS LEARN
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-3"><span class="h2-num">2.3</span> How LLMs Learn from Text — Pre-Training and Fine-Tuning</h2>
+
+  <p>LLMs are trained in two stages. Understanding both stages is essential for knowing what a model can and cannot do in production.</p>
+
+  <h3>Stage 1 — Self-Supervised Pre-Training</h3>
+  <p>In pre-training, the model is exposed to an enormous corpus of text and trained to predict the next token at each position. No human labelling is needed — the target is always the actual next token from the text. This is called <strong>self-supervised learning</strong>: the training signal comes from the structure of the data itself.</p>
+  <p>The process works as follows: the model reads a window of tokens (the context), predicts a probability distribution over the next token, compares its prediction to the actual next token, computes an error (called the cross-entropy loss), and adjusts all billions of parameters slightly to make that prediction better next time. Repeated hundreds of billions of times across the full corpus, the model learns the statistical structure of language and the knowledge embedded in it.</p>
+
+  <h3>Stage 2 — Instruction Fine-Tuning: SFT and RLHF</h3>
+  <p>After pre-training, the model can predict text — but it does not reliably follow instructions, avoid harmful outputs, or behave helpfully. Instruction fine-tuning transforms a text predictor into an AI assistant. This typically proceeds in two substages:</p>
+
+  <h4>Stage 2a — Supervised Fine-Tuning (SFT)</h4>
+  <p>Human annotators write high-quality examples of ideal instruction–response pairs. The pre-trained model is then fine-tuned on these examples using standard supervised learning (the same backpropagation used in pre-training, now with human-labelled targets). SFT teaches the model the response format and tone of a helpful assistant. It does not, by itself, reliably align the model with nuanced human preferences for helpfulness, harmlessness, and honesty.</p>
+
+  <h4>Stage 2b — Reinforcement Learning from Human Feedback (RLHF)</h4>
+  <p><strong>RLHF</strong> refines the SFT model further using human preference signals:</p>
+  <ul class="body-list">
+    <li>Human raters rank multiple model responses to the same prompt by quality (helpfulness, harmlessness, honesty).</li>
+    <li>A separate <strong>reward model</strong> is trained to predict these human rankings — it learns to score any response the same way a human rater would.</li>
+    <li>The LLM is then fine-tuned using reinforcement learning (typically Proximal Policy Optimisation, PPO) to maximise the reward model's score — producing responses that humans rate as helpful, harmless, and honest.</li>
+  </ul>
+
+  <!-- FIGURE 2.1 — Pre-Training Pipeline -->
+  <div class="pretrain-flow" role="img" aria-label="LLM pre-training and fine-tuning pipeline from raw text corpus to chat model">
+    <div class="pretrain-label">Figure 2.1 — LLM training pipeline: from raw text to a conversation-capable model</div>
+    <div class="pretrain-stages">
+      <div class="pt-stage">
+        <div class="pt-box">
+          <div class="pt-box-title">Raw Text Corpus</div>
+          <div class="pt-box-desc">Web pages, books, code, academic papers, medical literature — hundreds of billions of tokens</div>
+        </div>
+      </div>
+      <div class="pt-arrow">→</div>
+      <div class="pt-stage">
+        <div class="pt-box">
+          <div class="pt-box-title">Tokenizer</div>
+          <div class="pt-box-desc">Splits text into subword tokens. Converts strings to integer IDs. Covered in Day 3</div>
+        </div>
+      </div>
+      <div class="pt-arrow">→</div>
+      <div class="pt-stage">
+        <div class="pt-box">
+          <div class="pt-box-title">Self-Supervised Pre-Training</div>
+          <div class="pt-box-desc">Predict next token billions of times. Loss backpropagated through Transformer layers</div>
+        </div>
+      </div>
+      <div class="pt-arrow">→</div>
+      <div class="pt-stage">
+        <div class="pt-box">
+          <div class="pt-box-title">Base Model Weights</div>
+          <div class="pt-box-desc">Billions of learned parameters encoding language patterns and world knowledge</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;padding:4px 0 4px calc(50% + 20px)">
+      <div style="font-size:14pt;color:#F59E0B;font-weight:700">↓</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:0;width:100%">
+      <div style="width:calc(50% - 10px);display:flex;gap:0;align-items:flex-start">
+        <div class="pt-stage" style="flex:1">
+          <div class="pt-box" style="border-color:rgba(249,115,22,.5)">
+            <div class="pt-box-title" style="color:#FB923C">Instruction Fine-Tuning (SFT + RLHF)</div>
+            <div class="pt-box-desc">SFT: supervised examples. RLHF: reward model from human rankings, PPO fine-tuning</div>
+          </div>
+        </div>
+        <div class="pt-arrow">→</div>
+        <div class="pt-stage" style="flex:1">
+          <div class="pt-box" style="border-color:rgba(34,197,94,.5)">
+            <div class="pt-box-title" style="color:#4ADE80">Chat Model</div>
+            <div class="pt-box-desc">GPT-4o, Claude, Gemini, Llama 3 — instruction-following, conversation-capable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pretrain-note">The base model after pre-training can predict text but does not reliably follow instructions. Instruction fine-tuning — beginning with supervised fine-tuning (SFT) on labelled examples and, in many models, further refined with RLHF or similar alignment techniques — converts it into a helpful assistant. Both pre-training and instruction fine-tuning are needed to produce the chat models accessed via API; the specific alignment techniques used (RLHF, DPO, RLAIF, and others) vary by lab and model family.</div>
+  </div>
+  <p class="diagram-caption">Figure 2.1 — Every chat model you access via API has been through both stages: pre-training on massive text corpora (self-supervised), then instruction fine-tuning (SFT and, in many models, RLHF or similar alignment techniques) to become helpful and instruction-following.</p>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">What Fine-Tuning Does NOT Fix</div>
+    <p>RLHF makes models more helpful, more instruction-following, and better at expressing appropriate uncertainty in many cases. It does not eliminate hallucination. The fundamental mechanism — predicting the most statistically plausible next token — remains in both base and fine-tuned models. RLHF reduces harmful outputs and improves instruction-following; it does not add a factual verification layer. This is why the engineering safeguards (RAG, human oversight, source citation requirements) remain essential in production.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.4: CAN AND CANNOT
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-4"><span class="h2-num">2.4</span> What LLMs Can and Cannot Do — An Engineering Reality Check</h2>
+
+  <p>Setting the right expectations for LLMs is one of the most important tasks for a backend engineer integrating them into production. Overpromising leads to unsafe deployments; underestimating leads to missed opportunities.</p>
+
+  <div class="table-wrap"><table>
+    <tr><th>What LLMs Do Well</th><th>Engineering Implication for MedAssist</th></tr>
+    <tr><td><strong>Generate coherent, fluent text</strong> in almost any domain or format</td><td>Automate support response drafts, clinical summaries, medication explanations</td></tr>
+    <tr><td><strong>Follow complex instructions</strong> from a system prompt</td><td>Define MedAssist's persona, constraints, and formatting requirements in the system prompt</td></tr>
+    <tr><td><strong>Extract structured information</strong> from unstructured text</td><td>Parse medication lists, symptoms, and dates from free-text patient descriptions</td></tr>
+    <tr><td><strong>Translate and reformulate</strong> information for different audiences</td><td>Translate clinical language to patient-readable explanations</td></tr>
+    <tr><td><strong>Summarise long documents</strong> into key points</td><td>Summarise long clinical notes before review</td></tr>
+    <tr><td><strong>Write, explain, and review code</strong></td><td>Assist the MedAssist engineering team during development</td></tr>
+    <tr><td><strong>Answer questions about well-represented domains</strong></td><td>Explain common medications, standard procedures, general health information</td></tr>
+  </table></div>
+
+  <div class="table-wrap"><table>
+    <tr><th>What LLMs Cannot Guarantee</th><th>Engineering Response for MedAssist</th></tr>
+    <tr><td><strong>Factual accuracy</strong> — outputs are statistically plausible, not verified</td><td>Use RAG with authoritative medical sources; require source citations; human review for clinical decisions</td></tr>
+    <tr><td><strong>Real-time information</strong> — base models have a training cutoff date</td><td>Inject current guidelines and drug data via RAG; clearly disclose the model's knowledge cutoff</td></tr>
+    <tr><td><strong>Direct database or API access</strong> (without tool calling)</td><td>Patient records must come from your database via backend services, not from the LLM's "memory"</td></tr>
+    <tr><td><strong>Persistent memory between sessions</strong> — models are stateless</td><td>Application must manage conversation history; conversation IDs generated server-side</td></tr>
+    <tr><td><strong>Clinical judgment or diagnosis</strong></td><td>MedAssist must always include "not medical advice" disclaimers; never present LLM output as clinical guidance</td></tr>
+    <tr><td><strong>Identical outputs across repeated calls</strong> (without temperature=0)</td><td>For fields requiring consistency (ICD codes, structured data extraction), use deterministic post-processing; acknowledge residual variance even at temperature=0</td></tr>
+  </table></div>
+
+  <div class="callout callout-def">
+    <div class="callout-title">Core Mental Model — Completion Engine, Not Truth Engine</div>
+    <p>An LLM is a <strong>completion engine</strong>. It generates the most statistically plausible continuation of the text it has received. It is not a <strong>truth engine</strong> — it has no mechanism for verifying whether its completions are factually correct. This is not a bug that will be fixed in a future version; it is a consequence of the fundamental training objective. Production LLM applications must be engineered with this constraint as a first-class design requirement.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.5: MODEL VS APPLICATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-5"><span class="h2-num">2.5</span> AI Model vs AI-Powered Application — Where Responsibility Lives</h2>
+
+  <p>One of the most important distinctions in AI engineering is between the <strong>model</strong> and the <strong>application</strong>. Confusing the two leads to misallocated trust, misallocated blame, and unsafe systems.</p>
+
+  <h3>The AI Model</h3>
+  <p>The AI model is a trained neural network — a file of billions of numerical weights — served via an HTTP API. It takes text (tokens) as input and returns text (tokens) as output. It has no knowledge of your business, your users, your data, or your safety requirements. It is a general-purpose text completion function. The model is supplied by OpenAI, Anthropic, Google, Meta, or run self-hosted. It is not MedAssist.</p>
+
+  <h3>The AI-Powered Application</h3>
+  <p>The application is everything built around the model. For MedAssist, this means:</p>
+  <ul class="body-list">
+    <li>The <strong>Spring Boot backend</strong> that authenticates users, validates inputs, routes PHI-safe calls to self-hosted models, calls the LLM API, validates and formats the response, enforces rate limits, logs interactions, and returns structured responses to the frontend.</li>
+    <li>The <strong>Angular frontend</strong> that displays responses with appropriate disclaimers, never calls the LLM API directly, and never exposes API keys.</li>
+    <li>The <strong>system prompt</strong> that defines MedAssist's persona, constraints, disclaimers, and behavioural rules — this is application code, not model capability.</li>
+    <li>The <strong>RAG pipeline</strong> that injects verified medical information into the context before the model generates a response.</li>
+    <li>The <strong>safety guardrails</strong>: output validation, PHI detection, human escalation triggers, and audit logging.</li>
+  </ul>
+
+  <div class="story">
+    <div class="story-label">The War Room, 3:45 PM</div>
+    <p>Aryan went back to Dr Mehta with a different kind of answer.</p>
+    <p>"The LLM isn't making clinical decisions," he said. "MedAssist is. The LLM generates a candidate response based on its training data. MedAssist validates that response, checks it against the patient's context we inject via our database, requires the response to cite its sources, and always displays it with a disclaimer that it is informational and not medical advice. For anything that looks like a diagnosis or treatment recommendation, MedAssist routes the conversation to a human clinician."</p>
+    <p>Dr Mehta looked at the architecture diagram Aryan had drawn. "So the AI is a capability layer, not a decision layer."</p>
+    <p>"Exactly. The decisions — what to do with the output, who sees it, what happens next — stay in our system."</p>
+    <p>She picked up the printout of three different answers. "And the fact that it gives three different answers to the same question?"</p>
+    <p>"That's why MedAssist always provides sources and always flags uncertainty. If it's not confident, it says so — and if the matter is clinical, it escalates. The variation is a feature we need to engineer around, not a bug we can wait for the AI company to fix."</p>
+  </div>
+
+  <!-- FIGURE 2.2 — Model vs Application Architecture -->
+  <div class="model-app-diagram" role="img" aria-label="Architecture diagram showing AI provider on the left, MedAssist application on the right, connected via HTTP API">
+    <div class="model-app-label">Figure 2.2 — The boundary between the AI model and the AI-powered application (MedAssist)</div>
+    <div class="model-app-cols">
+      <div class="ma-col">
+        <div class="ma-box ma-box-provider">
+          <div class="ma-title">AI Provider</div>
+          <div class="ma-item">LLM weights (billions of parameters)</div>
+          <div class="ma-item">Inference server (GPU cluster)</div>
+          <div class="ma-item">HTTP REST API endpoint</div>
+          <div class="ma-item">Token billing &amp; rate limiting</div>
+          <div class="ma-item" style="margin-top:8px;color:rgba(255,255,255,.45);font-style:italic;font-size:8.5pt">OpenAI · Anthropic · Google · Meta (self-hosted)</div>
+        </div>
+      </div>
+      <div class="ma-middle">
+        <div class="ma-arrow">→</div>
+        <div class="ma-http">
+          <div class="ma-http-label">HTTP / JSON</div>
+          <div class="ma-http-sub">POST /v1/chat/completions</div>
+          <div class="ma-http-sub">{ messages, model, temperature }</div>
+        </div>
+        <div class="ma-arrow">←</div>
+      </div>
+      <div class="ma-col">
+        <div class="ma-box ma-box-app">
+          <div class="ma-title">MedAssist Application</div>
+          <div class="ma-item">Spring Boot — auth, validation, business logic</div>
+          <div class="ma-item">PHI router — PHI → self-hosted Ollama only</div>
+          <div class="ma-item">RAG pipeline — inject verified medical context</div>
+          <div class="ma-item">Output validation — format, disclaimers, citations</div>
+          <div class="ma-item">Audit log — every LLM call logged</div>
+          <div class="ma-item">Angular frontend — UI, never calls LLM directly</div>
+          <div class="ma-item" style="margin-top:8px;color:rgba(255,255,255,.45);font-style:italic;font-size:8.5pt">Your team owns every component on this side</div>
+        </div>
+      </div>
+    </div>
+    <div class="ma-note">The model provides text generation capability. The application provides safety, security, business logic, and user experience. <strong>Primary clinical integration responsibility sits with the application layer.</strong> Model providers maintain their own content filtering, safety alignment, and terms of service — but all integration decisions (PHI handling, disclaimer enforcement, escalation routing, audit logging) are your team's engineering responsibility.</div>
+  </div>
+  <p class="diagram-caption">Figure 2.2 — The LLM provider supplies a text completion API. MedAssist is responsible for every engineering decision on the right side of the boundary: PHI routing, output validation, disclaimer enforcement, audit logging, and user experience.</p>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2.6: JAVA INTEGRATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <h2 id="s2-6"><span class="h2-num">2.6</span> How Java Applications Interact with Hosted Models</h2>
+
+  <p>From a Java developer's perspective, every LLM provider exposes the same fundamental interface: an HTTP endpoint that accepts a JSON payload containing a conversation (a list of messages with roles and content) and returns a JSON response containing the model's generated text, plus metadata including token counts.</p>
+
+  <h3>The API Pattern</h3>
+  <p>The core request structure follows the OpenAI Chat Completions format, which has become a de-facto standard adopted by many providers:</p>
+
+  <div class="callout callout-prod">
+    <div class="callout-title">API Request/Response Shape</div>
+    <p><strong>Request (POST /v1/chat/completions):</strong></p>
+    <ul>
+      <li><code>model</code>: which model to use (e.g. "gpt-4o")</li>
+      <li><code>messages</code>: array of <code>{role, content}</code> objects — system, user, assistant turns</li>
+      <li><code>temperature</code>: 0.0–2.0, controls output variance (covered in Day 5)</li>
+      <li><code>max_tokens</code>: maximum tokens to generate in the response</li>
+    </ul>
+    <p><strong>Response:</strong></p>
+    <ul>
+      <li><code>choices[0].message.content</code>: the generated text</li>
+      <li><code>usage.prompt_tokens</code>: tokens in the input (input = prompt cost)</li>
+      <li><code>usage.completion_tokens</code>: tokens generated (output = completion cost)</li>
+      <li><code>usage.total_tokens</code>: total tokens consumed this call</li>
+    </ul>
+  </div>
+
+  <h3>Spring AI — The Java Abstraction Layer</h3>
+  <p>Rather than writing raw HTTP calls and parsing JSON responses, MedAssist will use <strong>Spring AI</strong> — a Spring Framework integration that abstracts the API differences between providers behind a common interface. This means the same application code can work with OpenAI, Anthropic Claude, Ollama (self-hosted), or other providers by changing configuration, not code.</p>
+
+  <div class="callout callout-curriculum">
+    <div class="callout-title">Phase 2 Preview — This Code Runs in Week 3</div>
+    <p>The snippet below shows the Spring AI pattern. We introduce Spring AI dependencies, configuration, and full integration in Week 3 (Days 22–28). Today, understand the concept: <code>ChatClient</code> wraps the HTTP call; your service calls it without knowing which provider is behind it.</p>
+  </div>
+
+  <div class="code-title">MedAssistSupportService.java — Minimal Spring AI ChatClient Usage</div>
+<pre><span class="ann">@Service</span>
+<span class="kw">public class</span> <span class="typ">MedAssistSupportService</span> {
+
+    <span class="kw">private final</span> <span class="typ">ChatClient</span> chatClient;
+
+    <span class="kw">public</span> <span class="typ">MedAssistSupportService</span>(<span class="typ">ChatClient</span>.Builder builder) {
+        <span class="kw">this</span>.chatClient = builder
+            .defaultSystem(<span class="str">"You are MedAssist, a healthcare information assistant. "</span> +
+                           <span class="str">"You provide general health information only. "</span> +
+                           <span class="str">"You do not provide medical diagnosis or treatment advice. "</span> +
+                           <span class="str">"Always recommend consulting a qualified healthcare professional."</span>)
+            .build();
+    }
+
+    <span class="kw">public</span> <span class="typ">String</span> <span class="fn">getSupportResponse</span>(<span class="typ">String</span> userMessage) {
+        <span class="cmt">// Spring AI abstracts the HTTP POST, JSON serialisation, and error handling</span>
+        <span class="kw">return</span> chatClient.prompt()
+            .user(userMessage)
+            .call()
+            .content();
+    }
+}</pre>
+
+  <div class="code-title">application.yml — API Key Configuration (never hardcode)</div>
+<pre><span class="cmt"># The API key is read from an environment variable at runtime</span>
+<span class="cmt"># Never put a real key value in this file or in source control</span>
+spring:
+  ai:
+    openai:
+      api-key: <span class="str">${OPENAI_API_KEY}</span>    <span class="cmt"># set in .env, CI/CD secrets, or Kubernetes secret</span>
+      chat:
+        options:
+          model: <span class="str">gpt-4o</span>
+          temperature: <span class="num">0.2</span>          <span class="cmt"># low variance for medical content</span>
+          max-tokens: <span class="num">500</span></pre>
+
+  <div class="callout callout-security">
+    <div class="callout-title">Security — Four Non-Negotiable Rules for LLM Integration</div>
+    <ul>
+      <li><strong>API keys must never be hardcoded.</strong> Use <code>${OPENAI_API_KEY}</code> sourced from environment variables, Kubernetes Secrets, AWS Secrets Manager, or HashiCorp Vault. Treat the API key as a production credential — a leaked key can cost thousands of dollars in unauthorized usage.</li>
+      <li><strong>Never call the LLM API from the Angular frontend.</strong> The frontend cannot securely hold an API key. All LLM calls must pass through your Spring Boot backend, which enforces authentication, authorisation, PHI routing, rate limiting, and audit logging.</li>
+      <li><strong>PHI must not reach external LLM APIs.</strong> Patient-identifying information must only be processed by self-hosted models (Ollama). The backend PHI router must classify every request before dispatching — never rely on the caller to identify PHI-containing requests.</li>
+      <li><strong>Log LLM calls for audit — but not PHI content.</strong> Every API call should log: timestamp, user ID (hashed), session ID, model used, token count, response latency. Never log the prompt or response content in production if it may contain PHI. Use structured logging with separate PHI-safe and PHI-sensitive log streams.</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER SUMMARY
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="ch-summary">
+    <div class="ch-summary-title">Day 2 — Chapter Summary</div>
+    <ul>
+      <li>A <strong>language model</strong> is a function that assigns probabilities to text continuations — it predicts what text is likely to come next, not what is factually true</li>
+      <li>LLMs are "large" in two dimensions: training data (hundreds of billions of tokens) and parameters (billions to trillions of learnable numbers)</li>
+      <li>At sufficient scale, language models develop <strong>emergent capabilities</strong> — reasoning, code generation, medical Q&amp;A — as a by-product of learning to predict text across all human knowledge domains</li>
+      <li>LLMs are trained in stages: <strong>self-supervised pre-training</strong> (predict next token from raw text), <strong>supervised fine-tuning (SFT)</strong> on human-written examples, then <strong>RLHF</strong> (reinforcement learning from human feedback) to align with human preferences</li>
+      <li>LLMs cannot guarantee factual accuracy, real-time information, persistent memory, or clinical judgment — these limitations are architectural, not version-specific</li>
+      <li>The <strong>AI model</strong> is a hosted text API; the <strong>AI-powered application</strong> is everything built around it. Integration safety responsibility sits primarily with the application layer — PHI routing, output validation, disclaimer enforcement, and audit logging are your team's engineering responsibilities; model providers maintain their own safety alignment and content policies</li>
+      <li>Java integrates with LLMs via HTTP POST with JSON messages; Spring AI provides a provider-agnostic abstraction</li>
+      <li>API keys must live in environment variables; LLM calls must be mediated via the backend; PHI must never reach external APIs</li>
+    </ul>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-title">Day 2 Checklist — Can You Do This?</div>
+    <ol>
+      <li>Explain in one sentence what a language model is without using the word "AI"</li>
+      <li>State two ways in which LLMs are "large" and give a concrete example of each</li>
+      <li>Describe the differences between pre-training, supervised fine-tuning (SFT), and RLHF</li>
+      <li>Name three things LLMs cannot guarantee and state the engineering response for each in a healthcare context</li>
+      <li>Explain the AI model vs AI application distinction with a MedAssist example</li>
+      <li>State four security rules that apply to every LLM integration you build</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       INTERVIEW Q&A
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="qa-section" id="qa">
+    <div class="qa-heading">Interview Questions &amp; Answers — Chapter 2</div>
+
+    <details>
+      <summary>Q1 · What is a language model and why is the word "language" technically precise?</summary>
+      <div class="qa-body">
+        <p>A <strong>language model</strong> is a mathematical function that assigns a probability distribution over possible continuations of a text. Given a prefix — say, "The patient's blood pressure is" — the model assigns a probability to every possible next word or token: "120" might have probability 0.08, "elevated" might have 0.12, "normal" might have 0.15, and so on across the entire vocabulary (typically 50,000–100,000+ tokens).</p>
+        <p>The word "language" is precise because the model's domain is text — the statistical structure of human language in all its forms: vocabulary, syntax, semantics, and factual associations encoded in written text. This distinguishes it from other types of probability models (image models, audio models). The word "model" is also precise in the mathematical sense: it is a parameterised function that models a probability distribution, not a lookup table or a rule-based system.</p>
+        <p>In interviews, contrast this with what an LLM is <em>not</em>: it is not a database (does not store and retrieve facts), not a rule engine (does not apply explicit logical rules), and not a search engine (does not index documents). It is a statistical function trained to produce plausible text continuations.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q2 · What makes a language model "large" and why does scale matter?</summary>
+      <div class="qa-body">
+        <p>A language model is "large" in two dimensions: <strong>training data</strong> (hundreds of billions to trillions of tokens drawn from web text, books, code, and specialized corpora) and <strong>parameters</strong> (the learnable numbers inside the neural network, ranging from billions to hundreds of billions or more). Earlier language models had millions of parameters and were trained on millions of words; the scale increase is many orders of magnitude.</p>
+        <p>Scale matters because of <strong>emergent capabilities</strong>: at sufficient scale, models begin to exhibit capabilities that were not explicitly trained and cannot easily be predicted by extrapolating small-scale performance. Arithmetic, reasoning, code generation, and medical question answering appear above certain scale thresholds. One hypothesis: to predict text accurately across all domains of human knowledge, a sufficiently large model may develop internal representations of those domains — it may learn physics-like structure to predict physics texts, and reasoning-like structure to predict reasoning steps. This is an inference from observed capability, not a confirmed causal account; LLM internals are not fully interpretable, and the nature of emergence is itself actively debated (see Section 2.2).</p>
+        <p>For a backend engineer: scale is why a modern LLM can generate plausible clinical text without being explicitly trained on a medical dataset — but it also means the model has absorbed the full spectrum of internet text, including incorrect information and outdated guidelines. Scale does not equal accuracy.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q3 · What is the difference between pre-training, supervised fine-tuning (SFT), and RLHF?</summary>
+      <div class="qa-body">
+        <p><strong>Pre-training</strong> is the first stage: the model is trained on a massive text corpus using self-supervised learning — the training objective is to predict the next token at each position. No human labelling is required. This stage produces the base model: a powerful text predictor with broad world knowledge but no instruction-following behaviour.</p>
+        <p><strong>Supervised Fine-Tuning (SFT)</strong> is typically the second stage: human annotators write high-quality examples of ideal instruction–response pairs. The base model is fine-tuned on these labelled examples using standard supervised learning. SFT teaches the model the response format and tone of a helpful assistant — but does not fully align it with nuanced human preferences for helpfulness, harmlessness, and honesty.</p>
+        <p><strong>Reinforcement Learning from Human Feedback (RLHF)</strong> refines the SFT model further: (1) human raters rank multiple model responses by quality; (2) a reward model is trained to predict these rankings; (3) the LLM is fine-tuned with reinforcement learning (typically PPO) to maximise the reward model's score, producing responses rated helpful, harmless, and honest.</p>
+        <p>The practical implication: a base model, an SFT model, and an RLHF-aligned model share the same underlying knowledge (from pre-training) but have progressively more helpful and aligned behaviour. All commercial LLM APIs (OpenAI, Anthropic, Google) expose models that have gone through SFT and RLHF (or equivalent alignment approaches).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q4 · What are emergent capabilities and why do they matter for production AI applications?</summary>
+      <div class="qa-body">
+        <p>Emergent capabilities are abilities that appear in LLMs above a certain scale threshold — they are not present in smaller models and cannot be predicted by extrapolating performance curves from smaller models. Examples documented in the research literature include: multi-step arithmetic, logical reasoning chains, code generation, language translation, and few-shot learning (solving new tasks from just a few examples in the prompt).</p>
+        <p>They matter for production applications in two ways. <strong>Positive:</strong> they justify using LLMs for complex tasks that no earlier ML system could handle well — summarisation, extraction, instruction-following, conversational support. <strong>Negative:</strong> emergence also applies to failure modes. Hallucination (generating confident false statements), sycophancy (telling users what they want to hear), and prompt injection vulnerability (manipulating the model through user input) all emerge at scale and cannot be engineered away. They must be mitigated at the application layer.</p>
+        <p>In interviews: mention that emergent capabilities make LLMs simultaneously more powerful and more difficult to reason about than traditional ML models. A traditional classifier has predictable, bounded failure modes; an LLM can fail in unexpected, fluent, and difficult-to-detect ways.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q5 · What are five things LLMs cannot reliably do in production — and what is the engineering mitigation for each?</summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>Guarantee factual accuracy.</strong> Mitigation: RAG (inject verified facts from a database or document store into the context); require source citations in every response; human review for clinical or high-stakes outputs.</li>
+          <li><strong>Access real-time or post-training information.</strong> Mitigation: integrate tool calling or RAG to retrieve current data from APIs or databases at query time; clearly communicate the model's knowledge cutoff to users.</li>
+          <li><strong>Maintain memory between sessions.</strong> Mitigation: application-side conversation history management (send history with each request); for long conversations, use sliding-window truncation or vector-store-backed retrieval memory.</li>
+          <li><strong>Produce identical outputs for identical inputs.</strong> Mitigation: at temperature=0, the model tends toward consistent output but identical results are not guaranteed across all providers/configurations. For deterministic structured outputs (ICD codes, numerical fields), apply rule-based post-processing rather than relying on exact model output reproducibility.</li>
+          <li><strong>Detect their own hallucinations.</strong> Mitigation: implement output validation layers (check for format compliance, factual consistency against a knowledge base); add retrieval grounding and citation requirements; deploy human escalation paths for uncertain or critical outputs.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q6 · What is the difference between an AI model and an AI-powered application?</summary>
+      <div class="qa-body">
+        <p>An <strong>AI model</strong> is a trained neural network served via an HTTP API. It takes text tokens in, produces text tokens out. It has no knowledge of your business requirements, your users, your data, or your safety obligations. It is a general-purpose text completion function supplied by OpenAI, Anthropic, Google, or run self-hosted.</p>
+        <p>An <strong>AI-powered application</strong> is everything built around the model: authentication, authorisation, input validation, PHI detection and routing, system prompt engineering, RAG context injection, response validation, rate limiting, audit logging, disclaimer enforcement, error handling, and the user interface. For MedAssist, this means the Spring Boot backend, the Angular frontend, the PostgreSQL database, the vector store, and all the business logic that decides what happens before and after each LLM call.</p>
+        <p>The distinction matters because <strong>integration safety responsibilities sit primarily with the application layer</strong>. Model providers maintain their own safety alignment, content filtering, and terms of service — but all integration decisions (PHI handling, disclaimer enforcement, escalation routing, audit logging) are application engineering responsibilities. If MedAssist displays a hallucinated drug interaction to a patient without a disclaimer or clinical review, that is a MedAssist engineering failure — not an OpenAI failure. This distinction also matters for security: the model cannot enforce access control, cannot detect PHI in a request and refuse to process it, cannot log to your audit system. All of that is application code.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q7 · How does a Java Spring Boot application communicate with a hosted LLM?</summary>
+      <div class="qa-body">
+        <p>At the HTTP level: a Java application sends an HTTP POST request to the provider's API endpoint (e.g. <code>https://api.openai.com/v1/chat/completions</code>) with a JSON body containing the model name, the conversation as an array of message objects (each with a <code>role</code> of "system", "user", or "assistant", and a <code>content</code> string), and generation parameters like <code>temperature</code> and <code>max_tokens</code>. The API key is sent in the <code>Authorization: Bearer</code> header. The response is a JSON object containing the generated text in <code>choices[0].message.content</code> and token usage in <code>usage</code>.</p>
+        <p>In practice, MedAssist uses <strong>Spring AI</strong> rather than raw HTTP. Spring AI provides a <code>ChatClient</code> that abstracts away the HTTP layer, handles serialisation and deserialisation, manages retry on rate-limit errors, and allows switching providers (OpenAI → Anthropic → Ollama) through configuration rather than code changes. The <code>ChatClient.Builder</code> is auto-configured by Spring AI when provider credentials are present in <code>application.yml</code>.</p>
+        <p>Key point: regardless of whether you use Spring AI or raw HTTP, the API key must come from an environment variable — never hardcoded. The pattern <code>spring.ai.openai.api-key: ${OPENAI_API_KEY}</code> instructs Spring to read the value from the <code>OPENAI_API_KEY</code> environment variable at startup.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q8 · Why must LLM API calls be made from the backend and never from the Angular frontend?</summary>
+      <div class="qa-body">
+        <p>Several compounding reasons make frontend-direct LLM calls a production anti-pattern:</p>
+        <ul>
+          <li><strong>Secret exposure:</strong> Any API key included in Angular code is visible to every user who opens DevTools. Leaked API keys result in unauthorized usage charges (potentially thousands of dollars) and must be rotated immediately — both operationally expensive and potentially impossible to prevent if the key was scraped before detection.</li>
+          <li><strong>No authentication or authorisation:</strong> Without the backend, any user (or attacker) can send arbitrary prompts directly to the LLM without any identity verification, role check, or rate limit. This enables prompt injection attacks, abuse of the subscription, and bypass of all business logic.</li>
+          <li><strong>No PHI routing:</strong> The backend PHI router classifies every request and directs PHI-containing requests to self-hosted Ollama. If the frontend calls the API directly, PHI goes to external APIs without classification — a compliance violation.</li>
+          <li><strong>No audit logging:</strong> Every LLM call must be logged (timestamp, user, session, model, token count, latency) for security monitoring, compliance, and debugging. Frontend-direct calls bypass this entirely.</li>
+          <li><strong>No output validation:</strong> The backend validates LLM outputs against format requirements, adds disclaimers, and enforces citation requirements. Frontend-direct calls skip all validation.</li>
+        </ul>
+        <p>The architectural rule is absolute: Angular calls the MedAssist Spring Boot API; Spring Boot calls the LLM provider. The LLM provider is never reachable from the browser.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q9 · What is the clinical and ethical implication of LLMs being "completion engines, not truth engines"?</summary>
+      <div class="qa-body">
+        <p>A "completion engine" produces the most statistically plausible continuation of its input, based on patterns in training data. It has no mechanism for verifying whether its output is factually correct. This has direct clinical implications:</p>
+        <p>An LLM presented with the question "What is the maximum daily dose of acetaminophen for an adult?" will produce the statistically most likely answer — which, trained on high-quality medical text, is usually correct (~4g/day). But if asked about an unusual drug interaction, a rare condition, or a recently updated guideline, the model will produce the most statistically plausible text for that context — which may be outdated, incorrect, or invented to fill the pattern of a plausible-looking medical answer.</p>
+        <p>Clinically, this means: LLM outputs cannot be presented to patients as authoritative medical information. MedAssist must implement: (1) <strong>disclaimer enforcement</strong> — every response must carry "informational only, not medical advice"; (2) <strong>RAG grounding</strong> — inject current, verified clinical guidelines into the context rather than relying on the base model's training data; (3) <strong>citation requirements</strong> — the model must cite the specific passage supporting each claim; (4) <strong>human escalation</strong> — anything that looks like a diagnosis, treatment decision, or risk assessment must route to a clinician, never answered autonomously by the LLM.</p>
+        <p>Ethically, the patient-facing deployment of an LLM without these safeguards is negligent, regardless of how capable the underlying model is. The engineering team is responsible for the gap between "what the model can do" and "what the system does safely."</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q10 · You are onboarding a new team member. How do you explain the difference between pre-training, SFT, and RLHF in one minute?</summary>
+      <div class="qa-body">
+        <p><em>Interview communication skill question — structured explanation under time pressure.</em></p>
+        <p>"Think of pre-training as giving the model an education. It reads essentially all of human writing — web pages, books, code, medical papers — and learns to predict what comes next. No one tells it what's correct; it figures out the statistical patterns by doing this billions of times. After pre-training, the model is knowledgeable but unruly — it'll complete text in any direction, helpful or not.</p>
+        <p>Instruction tuning is like giving the model a job and training it for the role. It happens in two steps. First, supervised fine-tuning (SFT): human annotators write examples of ideal assistant responses, and the model learns from those directly — same backpropagation, human-labelled targets. Second, RLHF: human raters rank different outputs, training a reward model that the LLM is then taught to maximise using reinforcement learning. After both steps, the same underlying knowledge is now wrapped in a model that follows instructions, declines harmful requests, and responds in a helpful conversational format. That's the model you access through the API.</p>
+        <p>The key practical implication: both the knowledge (from pre-training) and the alignment (from SFT + RLHF) are present in the final model. When the model hallucinates, it's a pre-training issue — the statistical patterns in the training data pointed the wrong way. When the model declines an unsafe request, that's the alignment working as intended."</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       EXERCISES
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="exercises" id="exercises">
+    <div class="exercises-title">Exercises — Day 2</div>
+    <ol style="padding-left:20px">
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Define an LLM without using the word "AI".</strong> Write a two-sentence definition of a Large Language Model. You may not use the words "AI", "artificial", or "intelligent". Your definition must include what it does mathematically, and what "large" refers to. Compare your definition with Sections 2.1 and 2.2.</li>
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Can-and-cannot audit for MedAssist.</strong> Review the two tables in Section 2.4. For each row in the "Cannot Guarantee" table, identify: (a) which MedAssist feature would be most affected if this limitation were ignored, and (b) which specific engineering safeguard from Section 2.5 or 2.6 mitigates it. Write your answers as a brief table.</li>
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Architect the boundary.</strong> Draw the MedAssist architecture from memory, based on Figure 2.2. Your drawing must show: (1) where the AI provider boundary is, (2) the Spring Boot backend with at least three responsibilities labelled, (3) Angular frontend, (4) where PHI-safe calls go (self-hosted Ollama), (5) the direction of every API call. No request should cross the boundary from Angular to the LLM provider directly.</li>
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Research three providers.</strong> Look up the current documentation for three LLM providers: (a) one proprietary API (OpenAI, Anthropic, or Google), (b) one open model you can run self-hosted (Llama 3, Mistral, Qwen, etc.), (c) one healthcare-focused or compliance-oriented option (Azure OpenAI with HIPAA BAA, AWS Bedrock, or similar). For each: note the context window size, whether PHI processing is contractually supported, and the pricing model. How do these choices affect MedAssist's architecture?</li>
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Curl command for LLM call.</strong> Write the <code>curl</code> command that calls the OpenAI Chat Completions API with: model <code>gpt-4o</code>, a system message "You are a helpful assistant", a user message "What is lisinopril used for?", and <code>max_tokens: 150</code>. The API key must come from an environment variable <code>$OPENAI_API_KEY</code>, not hardcoded in the command. Refer to the OpenAI API reference documentation to verify the endpoint URL and request format.</li>
+      <li style="margin-bottom:12px; line-height:1.75"><strong>Dr Mehta's challenge — your answer.</strong> Write a 150-word response to Dr Mehta's challenge from the opening story: "I asked the same question three times and got three different answers. If this thing doesn't even give the same answer twice, how is it not dangerous?" Your response must: (a) explain why the variation occurs (completion engine), (b) explain what MedAssist does architecturally to manage this (safeguards), and (c) confirm what clinical decisions MedAssist does and does not autonomously make. This is a communication exercise — write for a clinician, not a developer.</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       REFERENCES
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="references" id="references">
+    <div class="references-title">Authoritative References — Chapter 2</div>
+    <ol>
+      <li>Brown, T., et al. (2020). <cite>Language Models are Few-Shot Learners.</cite> NeurIPS 2020. — <em>The GPT-3 paper. Establishes the concept of emergence at scale: in-context few-shot learning appears only above 1B parameters. Foundational reading for understanding why scale matters.</em> <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arxiv.org/abs/2005.14165</a></li>
+      <li>Ouyang, L., et al. (2022). <cite>Training language models to follow instructions with human feedback.</cite> NeurIPS 2022. — <em>The InstructGPT paper introducing RLHF fine-tuning. Explains how pre-trained models are aligned to be helpful and harmless through human feedback. The technique used in all major chat models.</em> <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">arxiv.org/abs/2203.02155</a></li>
+      <li>Wei, J., et al. (2022). <cite>Emergent Abilities of Large Language Models.</cite> Transactions on Machine Learning Research. — <em>Formal documentation of emergent capabilities — abilities that appear above scale thresholds without explicit training. Essential context for understanding both the power and unpredictability of LLMs.</em> <a href="https://arxiv.org/abs/2206.07682" target="_blank" rel="noopener">arxiv.org/abs/2206.07682</a></li>
+      <li>Bommasani, R., et al. (2021). <cite>On the Opportunities and Risks of Foundation Models.</cite> Stanford CRFM. — <em>Comprehensive survey of foundation model capabilities, limitations, and societal implications. Includes healthcare domain analysis. 200+ pages — read the executive summary and healthcare section.</em> <a href="https://arxiv.org/abs/2108.07258" target="_blank" rel="noopener">arxiv.org/abs/2108.07258</a></li>
+      <li>OpenAI. (2026). <cite>Chat Completions API Reference.</cite> OpenAI Platform. — <em>Official documentation for the Chat Completions endpoint: request/response format, model names, parameters, and usage. The authoritative reference for the API shape described in Section 2.6.</em> <a href="https://platform.openai.com/docs/api-reference/chat" target="_blank" rel="noopener">platform.openai.com/docs/api-reference/chat</a></li>
+      <li>Spring AI Reference Documentation. (2026). <cite>Spring AI 2.1.x — ChatClient and Provider Configuration.</cite> VMware (Broadcom). — <em>Official documentation for ChatClient, ChatClient.Builder, and provider-specific configuration. Verify all API names against this before coding Week 3 onwards.</em> <a href="https://docs.spring.io/spring-ai/reference/" target="_blank" rel="noopener">docs.spring.io/spring-ai/reference</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DAY NAVIGATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="day-nav">
+    <a href="AI_Engineering_Day1_Gold.html">&#8592; Day 1: What Is AI?</a>
+    <a href="AI_Engineering_Day3_Gold.html">Day 3: Tokens &amp; Context Windows &#8594;</a>
+  </div>
+
+</div><!-- /chapter -->
+</div><!-- /wrapper -->
+
+
+<footer class="site-footer"><p>&copy; 2026 Tajuddin Syed &nbsp;&middot;&nbsp; Educational Reference Edition v1.0</p></footer>
+</body>
+</html>
